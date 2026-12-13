@@ -1,0 +1,389 @@
+---
+import { Image } from 'astro:assets';
+import MainLayout from '@/layouts/MainLayout.astro';
+import PageHero from '@/components/common/PageHero.astro';
+import SectionHeading from '@/components/common/SectionHeading.astro';
+import Button from '@/components/common/Button.astro';
+import ServiceCard from '@/components/services/ServiceCard.astro';
+import ContactCtaSection from '@/components/common/ContactCtaSection.astro';
+import { getRelatedServices, getServiceBySlug } from '@/config/services';
+import { SITE_CONFIG } from '@/config/site';
+
+const service = getServiceBySlug('ai-solutions')!;
+const relatedServices = getRelatedServices(service.relatedSlugs);
+const enquiryHref = `/contact?service=${encodeURIComponent(service.enquiryValue)}`;
+
+const AI_CATEGORIES = [
+  {
+    code: 'A',
+    title: 'AI Chatbots & Virtual Assistants',
+    items: [
+      'Website AI chatbots',
+      'WhatsApp chatbot integration',
+      'Customer support automation',
+      'Intelligent FAQ assistants',
+      'Conversational AI interfaces',
+      'Lead qualification workflows',
+      'Automated customer interactions',
+    ],
+  },
+  {
+    code: 'B',
+    title: 'Business Process Automation',
+    items: [
+      'Repetitive task automation',
+      'Intelligent workflow automation',
+      'Data processing automation',
+      'Business notification systems',
+      'Automated reporting',
+      'Business system integrations',
+    ],
+  },
+  {
+    code: 'C',
+    title: 'AI Integration Services',
+    items: [
+      'AI API integration',
+      'Integration with existing business applications',
+      'Intelligent search functionality',
+      'AI-assisted information processing',
+      'AI-enabled business workflows',
+      'AI integration into existing websites and applications',
+    ],
+  },
+  {
+    code: 'D',
+    title: 'AI-Powered Web Applications',
+    items: [
+      'Intelligent business applications',
+      'AI-enabled portals',
+      'Smart dashboards',
+      'Intelligent search',
+      'AI-assisted content processing',
+      'Custom AI web solutions',
+    ],
+  },
+  {
+    code: 'E',
+    title: 'AI-Powered Mobile Applications',
+    items: [
+      'AI-enabled mobile applications',
+      'Intelligent mobile assistants',
+      'AI-powered search',
+      'Automated mobile workflows',
+      'AI integration into Android and iOS applications',
+    ],
+  },
+  {
+    code: 'F',
+    title: 'Document Intelligence',
+    items: [
+      'Intelligent document processing',
+      'Document data extraction',
+      'Document classification',
+      'Information retrieval',
+      'Document search',
+      'Automated document workflows',
+    ],
+  },
+  {
+    code: 'G',
+    title: 'AI Data Analytics & Business Intelligence',
+    items: [
+      'Data analysis',
+      'Intelligent reporting',
+      'Business dashboards',
+      'Automated insights',
+      'Trend identification',
+      'Decision-support tools',
+    ],
+  },
+  {
+    code: 'H',
+    title: 'Custom AI Solutions',
+    items: [
+      'Custom AI-powered business tools',
+      'Intelligent internal applications',
+      'Tailored automation workflows',
+      'Business-specific AI integrations',
+      'AI-assisted digital solutions',
+    ],
+  },
+];
+
+const IMPLEMENTATION_PROCESS = [
+  {
+    step: '01',
+    title: 'Business Requirement Analysis',
+    description:
+      'Review operational bottlenecks, manual processes, data sources, and customer touchpoints across your teams.',
+  },
+  {
+    step: '02',
+    title: 'AI Opportunity Identification',
+    description:
+      'Prioritize practical automation, intelligent search, assistant, and document workflows with clear business utility.',
+  },
+  {
+    step: '03',
+    title: 'Solution Architecture & Planning',
+    description:
+      'Select suitable third-party AI APIs, orchestration layers, security guardrails, and application integration points.',
+  },
+  {
+    step: '04',
+    title: 'Development & Integration',
+    description:
+      'Build intelligent portals, conversational workflows, data pipelines, and system APIs cleanly into your tools.',
+  },
+  {
+    step: '05',
+    title: 'Testing & Validation',
+    description:
+      'Verify workflow accuracy, response handling, edge cases, access controls, and human-in-the-loop safeguards.',
+  },
+  {
+    step: '06',
+    title: 'Deployment & Continuous Improvement',
+    description:
+      'Roll out to production smoothly and refine prompts, integrations, and operational dashboards over time.',
+  },
+];
+
+const AI_BENEFITS = [
+  {
+    title: 'Improved Productivity',
+    description:
+      'Equip teams with intelligent assistants and automated tools that accelerate everyday coordination and execution.',
+  },
+  {
+    title: 'Reduced Repetitive Manual Work',
+    description:
+      'Automate routine intake, classification, notification, and reporting tasks so staff focus on higher-value work.',
+  },
+  {
+    title: 'Faster Information Processing',
+    description:
+      'Extract key details from documents and retrieve answers across internal knowledge quickly.',
+  },
+  {
+    title: 'Better Customer Engagement',
+    description:
+      'Provide responsive website and WhatsApp assistance with clear FAQ answers and structured enquiry routing.',
+  },
+  {
+    title: 'Intelligent Workflows',
+    description:
+      'Connect third-party AI APIs cleanly with existing web apps, mobile tools, and operational software.',
+  },
+  {
+    title: 'Improved Operational Visibility',
+    description:
+      'Surface patterns, activity trends, and decision-support reporting inside unified business dashboards.',
+  },
+  {
+    title: 'Scalable Digital Experiences',
+    description:
+      'Design modular AI integrations ready to expand across departments, channels, and growing data volumes.',
+  },
+];
+
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'AI Solutions & Intelligent Automation',
+  description: service.seo.description,
+  provider: {
+    '@type': 'Organization',
+    name: SITE_CONFIG.brandName,
+    url: SITE_CONFIG.siteUrl,
+  },
+  url: new URL(service.href, SITE_CONFIG.siteUrl).toString(),
+};
+---
+
+<MainLayout
+  title={service.seo.title}
+  description={service.seo.description}
+  canonicalPath={service.href}
+  structuredData={serviceSchema}
+>
+  <PageHero
+    eyebrow="AI SOLUTIONS & INTELLIGENT AUTOMATION"
+    title="Make Your Business Smarter with AI."
+    description="Transform business operations through AI-powered applications, intelligent automation and integrated digital solutions designed to simplify workflows, improve productivity and create smarter customer experiences."
+    breadcrumbs={[
+      { label: 'Home', href: '/' },
+      { label: 'Services', href: '/services' },
+      { label: 'AI Solutions & Intelligent Automation' },
+    ]}
+    image={service.image}
+    imageAlt={service.imageAlt}
+  >
+    <div class="flex flex-wrap items-center gap-4">
+      <Button href={enquiryHref} variant="primary" size="lg">
+        <span>Discuss Your AI Project</span>
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <path d="M5 12h14" />
+          <path d="m12 5 7 7-7 7" />
+        </svg>
+      </Button>
+      <Button href="#ai-categories" variant="secondary" size="lg">
+        <span>Explore AI Capabilities</span>
+      </Button>
+    </div>
+  </PageHero>
+
+  <!-- Introduction & Integration Philosophy -->
+  <section class="py-16 sm:py-20 bg-[#0B1F3A]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <div class="lg:col-span-6 space-y-5 reveal-on-scroll">
+          <span class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#21C8E8]">
+            <span class="w-5 h-[2px] bg-[#21C8E8]" aria-hidden="true"></span>
+            AI DEVELOPMENT & INTEGRATION
+          </span>
+          <h2 class="text-2xl sm:text-4xl font-bold text-white leading-tight">
+            Practical AI Solutions Built Into Real Business Workflows
+          </h2>
+          <p class="text-base text-[#B7C8DC] leading-relaxed">
+            RADHE IT NETWORKS provides AI development, system integration, and intelligent automation services using established technologies and suitable third-party AI platforms—tailored to your websites, mobile apps, and internal operations.
+          </p>
+          <p class="text-base text-[#B7C8DC] leading-relaxed">
+            Rather than standalone experiments, we engineer dependable chatbots, automated workflows, document processing pipelines, and smart analytics tools built around measurable operational clarity.
+          </p>
+        </div>
+
+        <div class="lg:col-span-6 reveal-on-scroll">
+          <div class="rounded-2xl overflow-hidden border border-[#B7C8DC]/18 bg-[#10243C] shadow-[0_24px_60px_-16px_rgba(2,8,20,0.85)]">
+            <Image
+              src={service.image}
+              alt={service.imageAlt}
+              class="w-full aspect-[16/10] object-cover"
+              loading="eager"
+              decoding="async"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Eight AI Service Categories (A - H) -->
+  <section id="ai-categories" class="py-16 sm:py-20 bg-[#071426] border-t border-[#B7C8DC]/12 scroll-mt-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <SectionHeading
+        eyebrow="AI SERVICE PORTFOLIO"
+        title="AI Solutions & Intelligent Automation Categories"
+        description="Modular AI development, API integration, and workflow automation services tailored to modern enterprises."
+      />
+
+      <div class="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        {
+          AI_CATEGORIES.map((category) => (
+            <article class="enterprise-card rounded-2xl p-6 flex flex-col reveal-on-scroll">
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[#1457C5]/25 border border-[#21C8E8]/35 text-xs font-bold text-[#21C8E8] mb-4">
+                {category.code}
+              </span>
+              <h3 class="text-lg font-bold text-white leading-snug mb-4">
+                {category.title}
+              </h3>
+              <ul class="space-y-2 text-xs sm:text-sm text-[#B7C8DC] flex-1">
+                {category.items.map((item) => (
+                  <li class="flex items-start gap-2">
+                    <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#21C8E8] shrink-0" aria-hidden="true"></span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 6-Stage AI Implementation Process -->
+  <section class="py-16 sm:py-20 bg-[#0B1F3A] border-t border-[#B7C8DC]/12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <SectionHeading
+        eyebrow="EXECUTION METHODOLOGY"
+        title="Our Six-Stage AI Implementation Process"
+        description="Structured engineering from workflow discovery and architecture planning through validation and continuous refinement."
+      />
+
+      <div class="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {
+          IMPLEMENTATION_PROCESS.map((stage) => (
+            <div class="enterprise-card rounded-2xl p-6 sm:p-7 flex flex-col reveal-on-scroll">
+              <span class="text-2xl font-extrabold text-[#21C8E8] font-display mb-3">
+                {stage.step}
+              </span>
+              <h3 class="text-lg font-bold text-white leading-snug">
+                {stage.title}
+              </h3>
+              <p class="mt-2.5 text-sm text-[#B7C8DC] leading-relaxed">
+                {stage.description}
+              </p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- AI Benefits Section -->
+  <section class="py-16 sm:py-20 bg-[#071426] border-t border-[#B7C8DC]/12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <SectionHeading
+        eyebrow="BUSINESS OUTCOMES"
+        title="How AI Solutions Help Your Organization"
+        description="Focused improvements across operational speed, customer responsiveness, and internal workflow clarity."
+      />
+
+      <div class="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {
+          AI_BENEFITS.map((benefit, idx) => (
+            <div class={`enterprise-card rounded-2xl p-6 reveal-on-scroll ${idx === 6 ? 'sm:col-span-2 lg:col-span-1' : ''}`}>
+              <h3 class="text-base sm:text-lg font-bold text-white">
+                {benefit.title}
+              </h3>
+              <p class="mt-2 text-sm text-[#B7C8DC] leading-relaxed">
+                {benefit.description}
+              </p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Related Services -->
+  <section class="py-16 sm:py-20 bg-[#0B1F3A] border-t border-[#B7C8DC]/12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <SectionHeading
+        eyebrow="CONNECTED ECOSYSTEM"
+        title="Related Cloud & Digital Services"
+        description="Pair intelligent automation with scalable cloud infrastructure, web portals, and mobile applications."
+      />
+
+      <div class="mt-10 grid grid-cols-1 md:grid-cols-3 gap-7">
+        {
+          relatedServices.map((rel) => (
+            <ServiceCard service={rel} maxCapabilities={3} />
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- AI CTA -->
+  <ContactCtaSection
+    heading="Ready to Bring Intelligence Into Your Business?"
+    description="Let's explore how AI and intelligent automation can transform your business operations."
+    buttonLabel="Discuss Your AI Project"
+    href={enquiryHref}
+    secondaryHref="/services"
+    secondaryLabel="View All Services"
+  />
+</MainLayout>

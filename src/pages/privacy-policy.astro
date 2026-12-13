@@ -1,0 +1,118 @@
+---
+import MainLayout from '@/layouts/MainLayout.astro';
+import PageHero from '@/components/common/PageHero.astro';
+import { CONTACT_CONFIG } from '@/config/contact';
+import { SITE_CONFIG } from '@/config/site';
+---
+
+<MainLayout
+  title={`Privacy Policy | ${SITE_CONFIG.brandName}`}
+  description="Privacy Policy for RADHE IT NETWORKS describing information collected through contact enquiries, WhatsApp redirects, third-party services, and user privacy rights."
+  canonicalPath="/privacy-policy"
+  ogImage="/images/radhe-it-networks-logo.png"
+>
+  <PageHero
+    eyebrow="LEGAL & PRIVACY"
+    title="Privacy Policy"
+    description="How RADHE IT NETWORKS collects, uses, and handles enquiry information submitted through this website."
+    breadcrumbs={[
+      { label: 'Home', href: '/' },
+      { label: 'Privacy Policy' },
+    ]}
+  />
+
+  <section class="py-16 sm:py-20 bg-[#0B1F3A]">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="enterprise-card rounded-2xl p-7 sm:p-10 space-y-8 text-sm sm:text-base text-[#B7C8DC] leading-relaxed">
+        <div class="border-b border-[#B7C8DC]/12 pb-5">
+          <p class="text-xs font-semibold uppercase tracking-wider text-[#21C8E8]">
+            Effective Year: {SITE_CONFIG.copyrightYear}
+          </p>
+          <p class="mt-2">
+            This Privacy Policy explains how <strong class="text-white">{CONTACT_CONFIG.businessName}</strong> handles personal and business information provided when you visit our website or submit an enquiry.
+          </p>
+        </div>
+
+        <section class="space-y-3">
+          <h2 class="text-xl font-bold text-white">1. Information We Collect</h2>
+          <p>
+            When you voluntarily submit an enquiry through our Contact page, we collect only the information you enter into the form:
+          </p>
+          <ul class="list-disc pl-5 space-y-1.5">
+            <li>Name</li>
+            <li>Email</li>
+            <li>Phone</li>
+            <li>Service Interested In</li>
+            <li>Message</li>
+          </ul>
+          <p>
+            Standard web hosting infrastructure (such as Cloudflare Pages) may also process technical request metadata (such as IP address, browser user-agent, and request timestamps) strictly to deliver website pages, protect against automated abuse, and maintain operational reliability.
+          </p>
+        </section>
+
+        <section class="space-y-3">
+          <h2 class="text-xl font-bold text-white">2. Purpose of Collection</h2>
+          <p>We use the contact details and project description you provide solely to:</p>
+          <ul class="list-disc pl-5 space-y-1.5">
+            <li>Respond to your technical, commercial, or project enquiries</li>
+            <li>Evaluate networking, Industrial IoT, security, cloud, AI automation, or digital solution requirements</li>
+            <li>Communicate with you regarding proposals, consultations, or support requests</li>
+            <li>Protect our enquiry endpoint against automated spam submissions</li>
+          </ul>
+        </section>
+
+        <section class="space-y-3">
+          <h2 class="text-xl font-bold text-white">3. Data Handling & Retention</h2>
+          <p>
+            We do not sell, rent, or trade your contact information to third-party marketers. Enquiry submissions are reviewed by authorized personnel at {CONTACT_CONFIG.businessName} for the purpose of responding to your request and maintaining related business correspondence.
+          </p>
+        </section>
+
+        <section class="space-y-3">
+          <h2 class="text-xl font-bold text-white">4. Third-Party Services & External Links</h2>
+          <p>
+            Certain interactive features and links on this website connect you to external third-party platforms, each governed by its own privacy policy:
+          </p>
+          <ul class="list-disc pl-5 space-y-1.5">
+            <li>
+              <strong class="text-white">WhatsApp:</strong> Choosing an option in the floating WhatsApp assistant opens WhatsApp outside our website with a prefilled message so you can chat directly with our team.
+            </li>
+            <li>
+              <strong class="text-white">Google Forms & Google Maps:</strong> Choosing our external Google Enquiry Form or interacting with the embedded location map on the Contact page is subject to Google&apos;s privacy terms.
+            </li>
+            <li>
+              <strong class="text-white">Social Media Platforms:</strong> Links to Instagram, Facebook, or YouTube open those respective external websites.
+            </li>
+            <li>
+              <strong class="text-white">Cloudflare Hosting & Form Delivery:</strong> Website hosting, serverless form processing, and configured notification services process submitted enquiry fields solely to transmit your enquiry to our team.
+            </li>
+          </ul>
+        </section>
+
+        <section class="space-y-3">
+          <h2 class="text-xl font-bold text-white">5. Your Privacy Rights</h2>
+          <p>
+            You may contact us at any time to request access to, correction of, or deletion of personal contact details you previously submitted through our enquiry channels, subject to any legal or recordkeeping obligations that apply.
+          </p>
+        </section>
+
+        <section class="space-y-3">
+          <h2 class="text-xl font-bold text-white">6. Contact Information</h2>
+          <p>
+            If you have questions about this Privacy Policy or how your enquiry details are handled, please contact:
+          </p>
+          <div class="rounded-xl bg-[#071426]/80 border border-[#B7C8DC]/14 p-5 space-y-1.5 text-sm">
+            <p class="font-semibold text-white">{CONTACT_CONFIG.businessName}</p>
+            <p>{CONTACT_CONFIG.officialAddress}</p>
+            <p>
+              Email:{' '}
+              <a href={`mailto:${CONTACT_CONFIG.businessEmail}`} class="text-[#21C8E8] hover:text-white">
+                {CONTACT_CONFIG.businessEmail}
+              </a>
+            </p>
+          </div>
+        </section>
+      </div>
+    </div>
+  </section>
+</MainLayout>

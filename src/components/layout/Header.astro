@@ -1,0 +1,329 @@
+---
+import { HEADER_NAV_ITEMS } from '@/config/navigation';
+import { SITE_CONFIG } from '@/config/site';
+
+interface Props {
+  currentPath: string;
+}
+
+const { currentPath } = Astro.props;
+
+function normalizePath(path: string): string {
+  if (path === '/') return '/';
+  return path.replace(/\/+$/, '');
+}
+
+const activePath = normalizePath(currentPath);
+
+function isNavActive(href: string): boolean {
+  const target = normalizePath(href);
+  if (target === '/') return activePath === '/';
+  return activePath === target || activePath.startsWith(`${target}/`);
+}
+---
+
+<header
+  id="site-header"
+  class="fixed top-0 inset-x-0 z-50 transition-all duration-300 border-b border-transparent bg-[#071426]/70 backdrop-blur-md"
+>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-18 sm:h-20">
+      <!-- Official Brand Logo -->
+      <a
+        href="/"
+        class="flex items-center shrink-0 focus-visible:outline-2 focus-visible:outline-[#21C8E8] rounded-md py-1"
+        aria-label={`${SITE_CONFIG.brandName} Home`}
+      >
+        <img
+          src={SITE_CONFIG.logoPath}
+          alt={SITE_CONFIG.logoAlt}
+          width="176"
+          height="58"
+          class="h-9 sm:h-11 w-auto object-contain"
+          loading="eager"
+          decoding="sync"
+        />
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav aria-label="Main navigation" class="hidden lg:flex items-center gap-1">
+        {
+          HEADER_NAV_ITEMS.map((item) => {
+            const active = isNavActive(item.href);
+            if (item.children && item.children.length > 0) {
+              return (
+                <div class="relative group" data-dropdown-container>
+                  <button
+                    type="button"
+                    aria-expanded="false"
+                    aria-haspopup="true"
+                    data-dropdown-trigger
+                    class={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-medium transition-colors cursor-pointer ${
+                      active
+                        ? 'text-[#21C8E8] bg-[#10243C]/80'
+                        : 'text-[#B7C8DC] hover:text-white hover:bg-[#10243C]/50'
+                    }`}
+                  >
+                    <span>{item.label}</span>
+                    <svg class="w-4 h-4 transition-transform duration-200 group-hover:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="m6 9 6 6 6-6" />
+                    </svg>
+                  </button>
+
+                  <div
+                    data-dropdown-menu
+                    role="menu"
+                    class="invisible opacity-0 translate-y-1 pointer-events-none group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 group-hover:pointer-events-auto transition-all duration-200 absolute left-0 top-full pt-2 w-72 z-50"
+                  >
+                    <div class="rounded-xl bg-[#0B1F3A]/98 border border-[#B7C8DC]/18 shadow-[0_20px_48px_-12px_rgba(2,8,20,0.85)] backdrop-blur-xl p-2">
+                      {item.children.map((child, index) => {
+                        const childActive = activePath === normalizePath(child.href);
+                        return (
+                          <a
+                            href={child.href}
+                            role="menuitem"
+                            class={`block px-3.5 py-2.5 rounded-lg text-sm transition-colors ${
+                              index === 0
+                                ? 'font-semibold border-b border-[#B7C8DC]/12 mb-1 rounded-b-none'
+                                : 'font-medium'
+                            } ${
+                              childActive
+                                ? 'text-[#21C8E8] bg-[#10243C]'
+                                : 'text-[#B7C8DC] hover:text-white hover:bg-[#10243C]/80'
+                            }`}
+                          >
+                            {child.label}
+                          </a>
+                        );
+                      })}
+                    </div>
+                  </div>
+                </div>
+              );
+            }
+
+            return (
+              <a
+                href={item.href}
+                aria-current={active ? 'page' : undefined}
+                class={`px-3.5 py-2 rounded-lg text-sm font-medium transition-colors ${
+                  active
+                    ? 'text-[#21C8E8] bg-[#10243C]/80'
+                    : 'text-[#B7C8DC] hover:text-white hover:bg-[#10243C]/50'
+                }`}
+              >
+                {item.label}
+              </a>
+            );
+          })
+        }
+      </nav>
+
+      <!-- Desktop CTA + Mobile Hamburger -->
+      <div class="flex items-center gap-3">
+        <a
+          href="/contact"
+          class="hidden sm:inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg text-xs font-bold tracking-wider uppercase bg-[#1457C5] hover:bg-[#1A67E0] text-white border border-[#21C8E8]/30 shadow-[0_6px_20px_-6px_rgba(20,87,197,0.7)] transition-all duration-200"
+        >
+          <span>LET'S TALK</span>
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14" />
+            <path d="m12 5 7 7-7 7" />
+          </svg>
+        </a>
+
+        <button
+          id="mobile-menu-toggle"
+          type="button"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-nav-drawer"
+          class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg bg-[#10243C]/80 border border-[#B7C8DC]/20 text-white hover:border-[#21C8E8]/50 transition-colors cursor-pointer"
+        >
+          <svg id="mobile-icon-open" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" x2="20" y1="6" y2="6" />
+            <line x1="4" x2="20" y1="12" y2="12" />
+            <line x1="4" x2="20" y1="18" y2="18" />
+          </svg>
+          <svg id="mobile-icon-close" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18" />
+            <path d="m6 6 12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Navigation Drawer -->
+  <div
+    id="mobile-nav-drawer"
+    class="lg:hidden hidden bg-[#071426]/98 border-t border-[#B7C8DC]/14 backdrop-blur-xl max-h-[calc(100vh-4.5rem)] overflow-y-auto"
+  >
+    <nav aria-label="Mobile navigation" class="px-4 py-5 space-y-1.5">
+      {
+        HEADER_NAV_ITEMS.map((item) => {
+          const active = isNavActive(item.href);
+          if (item.children && item.children.length > 0) {
+            return (
+              <div class="rounded-xl bg-[#0B1F3A]/60 border border-[#B7C8DC]/12 overflow-hidden">
+                <button
+                  type="button"
+                  data-mobile-accordion-trigger
+                  aria-expanded={active ? 'true' : 'false'}
+                  class={`w-full flex items-center justify-between px-4 py-3.5 text-left text-base font-medium cursor-pointer ${
+                    active ? 'text-[#21C8E8]' : 'text-white'
+                  }`}
+                >
+                  <span>{item.label}</span>
+                  <svg class="w-4 h-4 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="m6 9 6 6 6-6" />
+                  </svg>
+                </button>
+                <div
+                  data-mobile-accordion-panel
+                  class={`${active ? 'block' : 'hidden'} border-t border-[#B7C8DC]/10 px-3 py-2 space-y-1`}
+                >
+                  {item.children.map((child) => {
+                    const childActive = activePath === normalizePath(child.href);
+                    return (
+                      <a
+                        href={child.href}
+                        class={`block px-3 py-2.5 rounded-lg text-sm ${
+                          childActive
+                            ? 'text-[#21C8E8] bg-[#10243C] font-semibold'
+                            : 'text-[#B7C8DC] hover:text-white hover:bg-[#10243C]/60'
+                        }`}
+                      >
+                        {child.label}
+                      </a>
+                    );
+                  })}
+                </div>
+              </div>
+            );
+          }
+
+          return (
+            <a
+              href={item.href}
+              aria-current={active ? 'page' : undefined}
+              class={`block px-4 py-3.5 rounded-xl text-base font-medium transition-colors ${
+                active
+                  ? 'text-[#21C8E8] bg-[#10243C] border border-[#21C8E8]/25'
+                  : 'text-[#B7C8DC] hover:text-white hover:bg-[#0B1F3A]/70'
+              }`}
+            >
+              {item.label}
+            </a>
+          );
+        })
+      }
+
+      <div class="pt-3">
+        <a
+          href="/contact"
+          class="flex items-center justify-center gap-2 w-full px-5 py-3.5 rounded-xl text-sm font-bold tracking-wider uppercase bg-[#1457C5] hover:bg-[#1A67E0] text-white border border-[#21C8E8]/30"
+        >
+          <span>LET'S TALK</span>
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path d="M5 12h14" />
+            <path d="m12 5 7 7-7 7" />
+          </svg>
+        </a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const header = document.getElementById('site-header');
+  const updateHeaderScroll = () => {
+    if (!header) return;
+    if (window.scrollY > 24) {
+      header.classList.add('bg-[#071426]/95', 'border-[#B7C8DC]/14', 'shadow-[0_12px_32px_-12px_rgba(2,8,20,0.85)]');
+      header.classList.remove('bg-[#071426]/70', 'border-transparent');
+    } else {
+      header.classList.remove('bg-[#071426]/95', 'border-[#B7C8DC]/14', 'shadow-[0_12px_32px_-12px_rgba(2,8,20,0.85)]');
+      header.classList.add('bg-[#071426]/70', 'border-transparent');
+    }
+  };
+  window.addEventListener('scroll', updateHeaderScroll, { passive: true });
+  updateHeaderScroll();
+
+  // Accessible desktop dropdown keyboard support
+  document.querySelectorAll('[data-dropdown-container]').forEach((container) => {
+    const trigger = container.querySelector('[data-dropdown-trigger]') as HTMLButtonElement | null;
+    const menu = container.querySelector('[data-dropdown-menu]') as HTMLElement | null;
+    if (!trigger || !menu) return;
+
+    const setOpen = (open: boolean) => {
+      trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (open) {
+        menu.classList.remove('invisible', 'opacity-0', 'translate-y-1', 'pointer-events-none');
+        menu.classList.add('visible', 'opacity-100', 'translate-y-0', 'pointer-events-auto');
+      } else {
+        menu.classList.add('invisible', 'opacity-0', 'translate-y-1', 'pointer-events-none');
+        menu.classList.remove('visible', 'opacity-100', 'translate-y-0', 'pointer-events-auto');
+      }
+    };
+
+    trigger.addEventListener('click', () => {
+      const isOpen = trigger.getAttribute('aria-expanded') === 'true';
+      setOpen(!isOpen);
+    });
+
+    container.addEventListener('keydown', (e: Event) => {
+      const keyEvent = e as KeyboardEvent;
+      if (keyEvent.key === 'Escape') {
+        setOpen(false);
+        trigger.focus();
+      }
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!container.contains(e.target as Node)) {
+        setOpen(false);
+      }
+    });
+  });
+
+  // Mobile menu drawer toggle
+  const mobileToggle = document.getElementById('mobile-menu-toggle');
+  const mobileDrawer = document.getElementById('mobile-nav-drawer');
+  const iconOpen = document.getElementById('mobile-icon-open');
+  const iconClose = document.getElementById('mobile-icon-close');
+
+  if (mobileToggle && mobileDrawer && iconOpen && iconClose) {
+    const setDrawer = (open: boolean) => {
+      mobileToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      mobileToggle.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+      mobileDrawer.classList.toggle('hidden', !open);
+      iconOpen.classList.toggle('hidden', open);
+      iconClose.classList.toggle('hidden', !open);
+    };
+
+    mobileToggle.addEventListener('click', () => {
+      const open = mobileToggle.getAttribute('aria-expanded') === 'true';
+      setDrawer(!open);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && mobileToggle.getAttribute('aria-expanded') === 'true') {
+        setDrawer(false);
+        mobileToggle.focus();
+      }
+    });
+  }
+
+  // Mobile accordion toggle
+  document.querySelectorAll('[data-mobile-accordion-trigger]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const expanded = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+      const panel = btn.parentElement?.querySelector('[data-mobile-accordion-panel]');
+      if (panel) {
+        panel.classList.toggle('hidden', expanded);
+      }
+    });
+  });
+</script>

@@ -1,219 +1,499 @@
 ---
-import BaseLayout from "../layouts/BaseLayout.astro";
-import SiteHeader from "../components/SiteHeader.astro";
-import WhatsAppWidget from "../components/WhatsAppWidget.astro";
-import { whatsappNumber } from "../data/contact";
-import { services } from "../data/services";
+import { Image } from 'astro:assets';
+import MainLayout from '@/layouts/MainLayout.astro';
+import Button from '@/components/common/Button.astro';
+import SectionHeading from '@/components/common/SectionHeading.astro';
+import ServiceCard from '@/components/services/ServiceCard.astro';
+import IndustryCard from '@/components/industries/IndustryCard.astro';
+import ServiceIcon from '@/components/common/ServiceIcon.astro';
+import ContactCtaSection from '@/components/common/ContactCtaSection.astro';
+import { SERVICES } from '@/config/services';
+import { INDUSTRIES } from '@/config/industries';
+import { SITE_CONFIG } from '@/config/site';
+import heroBg from '@/assets/images/hero-infrastructure.jpg';
+import aboutImg from '@/assets/images/about-architecture.jpg';
+import cloudImg from '@/assets/images/cloud-services.jpg';
+import networkImg from '@/assets/images/enterprise-network.jpg';
 
-const serviceIcons = {
-  network: "M4 7h6v6H4zM14 4h6v6h-6zM14 14h6v6h-6zM7 13v4h7m-4-7h4",
-  factory: "M3 20V9l6 3V8l6 4V5h6v15H3Zm4-3h1m4 0h1m4 0h1",
-  shield: "M12 3 4.5 6v5.3c0 4.6 3.2 8.8 7.5 9.7 4.3-.9 7.5-5.1 7.5-9.7V6L12 3Zm-3 9 2 2 4-4",
-  signal: "M4 18v-3m5 3V9m5 9V5m5 13v-7",
-};
+const WHY_CHOOSE_US = [
+  {
+    icon: 'Network',
+    title: 'Integrated Technology Capabilities',
+    description:
+      'Enterprise networking, Industrial IoT, cybersecurity, cloud infrastructure, AI automation, and digital software delivered by one coordinated partner.',
+  },
+  {
+    icon: 'Cloud',
+    title: 'Cloud & Infrastructure Readiness',
+    description:
+      'Resilient architectures spanning on-premise LAN/WAN, hybrid cloud hosting, backup, and continuity engineering.',
+  },
+  {
+    icon: 'Sparkles',
+    title: 'Practical AI & Automation',
+    description:
+      'Targeted AI integrations—chatbots, document processing, intelligent search, and workflow automation—built around real operational needs.',
+  },
+  {
+    icon: 'ShieldCheck',
+    title: 'Security-Focused Design',
+    description:
+      'Clean network segmentation, next-generation firewall rules, encrypted remote access, and disciplined configuration hygiene.',
+  },
+  {
+    icon: 'Cpu',
+    title: 'Scalable Architecture',
+    description:
+      'Modular infrastructure and software platforms engineered to expand smoothly as teams, sites, and workloads grow.',
+  },
+  {
+    icon: 'Globe',
+    title: 'Business-Focused Execution',
+    description:
+      'Clear communication, maintainable documentation, and dependable post-deployment support without unnecessary complexity.',
+  },
+];
+
+const APPROACH_STEPS = [
+  {
+    step: '01',
+    title: 'Discover & Assess',
+    description:
+      'Understand your network topology, operational workflows, security boundaries, and digital business objectives.',
+  },
+  {
+    step: '02',
+    title: 'Architect & Plan',
+    description:
+      'Design resilient infrastructure, cloud, AI integration, or application blueprints aligned with long-term scalability.',
+  },
+  {
+    step: '03',
+    title: 'Deploy & Integrate',
+    description:
+      'Execute clean, standards-based implementations across hardware, cloud environments, APIs, and user interfaces.',
+  },
+  {
+    step: '04',
+    title: 'Monitor & Improve',
+    description:
+      'Support ongoing stability through proactive monitoring, optimization, troubleshooting, and iterative enhancements.',
+  },
+];
 ---
 
-<BaseLayout>
-  <SiteHeader />
-  <main>
-    <section id="home" class="relative isolate overflow-hidden bg-[#071827] text-white">
-      <div class="absolute -right-36 -top-44 -z-10 h-[34rem] w-[34rem] rounded-full border border-teal-300/10"></div>
-      <div class="mx-auto grid max-w-7xl items-center gap-12 px-5 py-20 sm:px-8 sm:py-28 lg:grid-cols-[1.05fr_.95fr] lg:gap-16 lg:py-32">
-        <div class="hero-copy">
-          <p class="mb-6 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[.2em] text-teal-300">
-            <span class="h-2 w-2 rounded-full bg-teal-300"></span>
-            Networks built for what’s next
-          </p>
-          <h1 class="font-['Space_Grotesk'] text-5xl font-semibold leading-[1.04] tracking-[-.06em] sm:text-6xl lg:text-7xl">
-            Infrastructure<br />for a <span class="text-teal-300">connected</span><br />world.
-          </h1>
-          <p class="mt-7 max-w-xl text-base leading-8 text-slate-300 sm:text-lg">
-            Enterprise networks, industrial connectivity, and managed services engineered for the places where reliability matters most.
-          </p>
-          <div class="mt-9 flex flex-wrap items-center gap-5">
-            <a class="rounded-md bg-teal-400 px-6 py-4 text-sm font-bold text-slate-950 transition hover:bg-teal-300" href="#services">
-              Explore our capabilities <span aria-hidden="true">↗</span>
-            </a>
-            <a class="text-sm font-semibold text-slate-200 transition hover:text-teal-300" href="#contact">
-              Start a conversation <span aria-hidden="true">→</span>
-            </a>
-          </div>
-          <div class="mt-12 flex flex-wrap gap-x-7 gap-y-3 border-t border-white/10 pt-6 text-xs font-semibold uppercase tracking-[.12em] text-slate-400">
-            <span>Enterprise networks</span><span>Industrial IoT</span><span>Managed operations</span>
-          </div>
-        </div>
-
-        <div class="hero-illustration relative mx-auto flex aspect-square w-full max-w-[500px] items-center justify-center">
-          <div class="network-ring absolute inset-[8%] rounded-full border border-teal-300/10"></div>
-          <div class="network-ring network-ring-delay absolute inset-[20%] rounded-full border border-teal-300/15"></div>
-          <div class="network-ring network-ring-delay-more absolute inset-[32%] rounded-full border border-dashed border-teal-300/20"></div>
-          <div class="network-orbit absolute inset-[10%]" aria-hidden="true">
-            <div class="absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1/2">
-              <span class="network-orbit-label rounded-lg border border-white/10 bg-[#0d2435] px-4 py-3 text-center text-[10px] font-bold tracking-widest text-slate-300">CAMPUS LAN</span>
-            </div>
-            <div class="absolute right-0 top-1/2 translate-x-1/2 -translate-y-1/2">
-              <span class="network-orbit-label rounded-lg border border-white/10 bg-[#0d2435] px-4 py-3 text-center text-[10px] font-bold tracking-widest text-slate-300">INDUSTRIAL IoT</span>
-            </div>
-            <div class="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2">
-              <span class="network-orbit-label rounded-lg border border-white/10 bg-[#0d2435] px-4 py-3 text-center text-[10px] font-bold tracking-widest text-slate-300">SECURITY</span>
-            </div>
-            <div class="absolute left-0 top-1/2 -translate-x-1/2 -translate-y-1/2">
-              <span class="network-orbit-label rounded-lg border border-white/10 bg-[#0d2435] px-4 py-3 text-center text-[10px] font-bold tracking-widest text-slate-300">TELECOM</span>
-            </div>
-          </div>
-          <div class="network-core relative grid h-36 w-36 place-items-center rounded-full border border-teal-200/50 bg-gradient-to-br from-teal-300/20 to-slate-900 shadow-[0_0_90px_rgba(45,212,191,.15)] sm:h-44 sm:w-44">
-            <div class="absolute inset-3 rounded-full border border-teal-200/15"></div>
-            <svg class="h-14 w-14 text-teal-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3 4.5 6v5.3c0 4.6 3.2 8.8 7.5 9.7 4.3-.9 7.5-5.1 7.5-9.7V6L12 3Zm-3 9 2 2 4-4" />
-            </svg>
-          </div>
-          <div class="absolute bottom-[1%] text-[10px] font-bold uppercase tracking-[.22em] text-slate-500">Connected with confidence</div>
-        </div>
-      </div>
-    </section>
-
-    <section class="bg-white px-5 py-20 sm:px-8 sm:py-24">
-      <div class="mx-auto max-w-3xl text-center">
-        <p class="text-xs font-bold uppercase tracking-[.2em] text-teal-700">Radhe IT Networks</p>
-        <h2 class="mt-4 font-['Space_Grotesk'] text-3xl font-semibold tracking-tight text-slate-900 sm:text-5xl">
-          Reliable technology, from the core to the edge.
-        </h2>
-        <p class="mx-auto mt-5 max-w-2xl text-base leading-8 text-slate-600">
-          From corporate campuses and hospitals to factories and telecom environments, we design, deploy, and support the infrastructure that keeps people and operations connected.
-        </p>
-      </div>
-    </section>
-
-    <section id="services" class="scroll-mt-20 bg-slate-50 px-5 py-20 sm:px-8 sm:py-24">
-      <div class="mx-auto max-w-7xl">
-        <div class="mb-12 flex flex-col justify-between gap-5 md:flex-row md:items-end">
-          <div>
-            <p class="text-xs font-bold uppercase tracking-[.2em] text-teal-700">What we do</p>
-            <h2 class="mt-4 max-w-2xl font-['Space_Grotesk'] text-3xl font-semibold tracking-tight text-slate-900 sm:text-5xl">
-              Connected systems.<br class="hidden sm:block" /> Thoughtful execution.
-            </h2>
-          </div>
-          <p class="max-w-md text-sm leading-7 text-slate-600">
-            Bring architecture, deployment, security, and ongoing operations together with one experienced technology partner.
-          </p>
-        </div>
-        <div class="grid gap-5 lg:grid-cols-2">
-          {services.map((service, index) => (
-            <article class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
-              <img
-                class="mb-6 aspect-[16/9] w-full rounded-xl object-cover"
-                src={`${import.meta.env.BASE_URL}assets/${service.image}`}
-                alt={service.imageAlt}
-                loading="lazy"
-                decoding="async"
-              />
-              <div class="flex items-start justify-between gap-4">
-                <div class="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-teal-50 text-teal-700">
-                  <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d={serviceIcons[service.icon]} />
-                  </svg>
-                </div>
-                <span class="font-['Space_Grotesk'] text-sm font-semibold tracking-widest text-slate-300">0{index + 1}</span>
-              </div>
-              <h3 class="mt-6 font-['Space_Grotesk'] text-xl font-semibold leading-snug text-slate-900 sm:text-2xl">{service.title}</h3>
-              <p class="mt-3 text-sm leading-7 text-slate-600">{service.description}</p>
-              <ul class="mt-6 grid gap-3 sm:grid-cols-2">
-                {service.items.map((item) => (
-                  <li class="flex gap-2 text-sm leading-6 text-slate-700">
-                    <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-teal-500"></span>
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
-
-    <section id="about" class="scroll-mt-20 bg-[#071827] px-5 py-20 text-white sm:px-8 sm:py-24">
-      <div class="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[.8fr_1.2fr] lg:items-start">
-        <div>
-          <p class="text-xs font-bold uppercase tracking-[.2em] text-teal-300">Where we work</p>
-          <h2 class="mt-4 font-['Space_Grotesk'] text-3xl font-semibold tracking-tight sm:text-5xl">Built for critical environments.</h2>
-          <p class="mt-5 max-w-lg text-sm leading-7 text-slate-300">
-            Regional expertise and dependable delivery for organizations that need secure, resilient connectivity.
-          </p>
-        </div>
-        <div class="grid gap-3 sm:grid-cols-2">
-          {[
-            "Corporate offices and campuses",
-            "Educational institutions",
-            "Private hospitals",
-            "Commercial complexes",
-            "Manufacturing plants",
-            "Warehouses and logistics hubs",
-            "Telecom operators and ISPs",
-            "Solar, wind, and utility sites",
-          ].map((sector) => (
-            <div class="rounded-xl border border-white/10 bg-white/[.04] px-5 py-4 text-sm font-medium text-slate-200">
-              <span class="mr-3 text-teal-300" aria-hidden="true">↗</span>{sector}
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-
-    <section id="digital" class="scroll-mt-20 bg-white px-5 py-20 sm:px-8 sm:py-24">
-      <div class="mx-auto max-w-7xl">
-        <div class="grid gap-10 lg:grid-cols-[.85fr_1.15fr] lg:items-end">
-          <div>
-            <p class="text-xs font-bold uppercase tracking-[.2em] text-teal-700">Digital services</p>
-            <h2 class="mt-4 font-['Space_Grotesk'] text-3xl font-semibold tracking-tight text-slate-900 sm:text-5xl">
-              More ways to move your business forward.
-            </h2>
-          </div>
-          <div class="grid gap-4 sm:grid-cols-3">
-            {[
-              ["Web development", "Business websites designed around your goals."],
-              ["Mobile apps", "Mobile app experiences for your customers and teams."],
-              ["Digital marketing", "Digital campaigns to help grow your online reach."],
-            ].map(([title, description]) => (
-              <article class="rounded-xl border border-slate-200 bg-slate-50 p-5">
-                <h3 class="font-['Space_Grotesk'] text-lg font-semibold text-slate-900">{title}</h3>
-                <p class="mt-2 text-sm leading-6 text-slate-600">{description}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="contact" class="scroll-mt-20 bg-teal-50 px-5 py-20 sm:px-8 sm:py-24">
-      <div class="mx-auto flex max-w-7xl flex-col justify-between gap-8 rounded-3xl bg-[#071827] p-8 text-white sm:p-12 lg:flex-row lg:items-center">
-        <div>
-          <p class="text-xs font-bold uppercase tracking-[.2em] text-teal-300">Start a conversation</p>
-          <h2 class="mt-4 max-w-2xl font-['Space_Grotesk'] text-3xl font-semibold tracking-tight sm:text-5xl">
-            Let’s build what your network needs next.
-          </h2>
-          <p class="mt-4 max-w-xl text-sm leading-7 text-slate-300">
-            Tell us about your site, project, or operations requirements. We’ll be glad to hear from you.
-          </p>
-        </div>
-        <div class="flex shrink-0 flex-col items-start gap-4">
-          <a class="rounded-md bg-teal-400 px-6 py-4 text-sm font-bold text-slate-950 transition hover:bg-teal-300" href="mailto:info@radhenetworksolutions.com">
-            Email our team <span aria-hidden="true">↗</span>
-          </a>
-          <a class="text-sm font-medium text-slate-200 transition hover:text-teal-300" href={`https://wa.me/${whatsappNumber}`} target="_blank" rel="noopener noreferrer">
-            WhatsApp: +91 93980 19398
-          </a>
-        </div>
-      </div>
-      <div class="mx-auto mt-8 max-w-7xl text-sm text-slate-600">
-        <address class="not-italic">Sadhguru Apartments, Sri Nagar Colony, Anantapur, Andhra Pradesh, India</address>
-      </div>
-    </section>
-  </main>
-  <footer class="bg-[#04111c] px-5 py-7 text-sm text-slate-400 sm:px-8">
-    <div class="mx-auto flex max-w-7xl flex-col justify-between gap-3 sm:flex-row sm:items-center">
-      <span>© {new Date().getFullYear()} Radhe IT Networks. All rights reserved.</span>
-      <a class="transition hover:text-white" href="https://www.radheitnetworks.com" target="_blank" rel="noopener noreferrer">radheitnetworks.com <span aria-hidden="true">↗</span></a>
+<MainLayout
+  title="RADHE IT NETWORKS | Enterprise IT, AI & Digital Solutions"
+  description={SITE_CONFIG.description}
+  canonicalPath="/"
+  ogImage="/images/radhe-it-networks-logo.png"
+>
+  <!-- 1. HERO SECTION -->
+  <section class="relative min-h-[90vh] flex items-center overflow-hidden bg-[#071426] pt-24 pb-20 sm:pt-28 sm:pb-24 border-b border-[#B7C8DC]/14">
+    <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
+      <Image
+        src={heroBg}
+        alt="Enterprise network infrastructure, cloud clusters, and optical connectivity"
+        class="w-full h-full object-cover opacity-35"
+        loading="eager"
+        decoding="async"
+      />
+      <div class="absolute inset-0 bg-gradient-to-r from-[#071426] via-[#071426]/88 to-[#071426]/65"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-[#071426] via-transparent to-[#071426]/70"></div>
     </div>
-  </footer>
-  <WhatsAppWidget />
-</BaseLayout>
+
+    <div class="absolute inset-0 network-grid-bg opacity-60 pointer-events-none" aria-hidden="true"></div>
+    <svg
+      class="hidden lg:block absolute right-0 top-1/2 -translate-y-1/2 w-[540px] h-[540px] opacity-30 pointer-events-none"
+      viewBox="0 0 500 500"
+      fill="none"
+      aria-hidden="true"
+    >
+      <g stroke="#21C8E8" stroke-opacity="0.35" stroke-width="1">
+        <line x1="80" y1="120" x2="240" y2="170" />
+        <line x1="240" y1="170" x2="410" y2="110" />
+        <line x1="240" y1="170" x2="310" y2="300" />
+        <line x1="310" y1="300" x2="140" y2="350" />
+        <line x1="140" y1="350" x2="80" y2="120" />
+        <line x1="310" y1="300" x2="430" y2="370" />
+        <line x1="410" y1="110" x2="430" y2="370" />
+      </g>
+      <g>
+        <circle cx="80" cy="120" r="4" fill="#21C8E8" class="node-pulse" />
+        <circle cx="240" cy="170" r="5" fill="#1457C5" stroke="#21C8E8" stroke-width="2" class="node-pulse" />
+        <circle cx="410" cy="110" r="4" fill="#21C8E8" />
+        <circle cx="310" cy="300" r="5" fill="#21C8E8" class="node-pulse" />
+        <circle cx="140" cy="350" r="4" fill="#1457C5" stroke="#21C8E8" stroke-width="2" />
+        <circle cx="430" cy="370" r="4" fill="#21C8E8" />
+      </g>
+    </svg>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+      <div class="max-w-3xl">
+        <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-xl sm:rounded-full bg-[#10243C]/90 border border-[#21C8E8]/30 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.14em] sm:tracking-[0.16em] text-[#21C8E8] mb-6 hero-animate">
+          <span class="w-2 h-2 rounded-full bg-[#21C8E8] node-pulse shrink-0" aria-hidden="true"></span>
+          <span>{SITE_CONFIG.positioningStatement}</span>
+        </div>
+
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-[1.08] tracking-tight hero-animate hero-animate-delay-1">
+          Technology That Connects. Intelligence That Transforms.
+        </h1>
+
+        <p class="mt-6 text-lg sm:text-xl text-[#B7C8DC] leading-relaxed max-w-2xl hero-animate hero-animate-delay-2">
+          From enterprise networking and cloud infrastructure to AI-powered automation and digital innovation, RADHE IT NETWORKS delivers intelligent technology solutions that help businesses operate smarter, safer and more efficiently.
+        </p>
+
+        <div class="mt-9 flex flex-wrap items-center gap-4 hero-animate hero-animate-delay-3">
+          <Button href="/services" variant="primary" size="lg">
+            <span>Explore Our Solutions</span>
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <path d="M5 12h14" />
+              <path d="m12 5 7 7-7 7" />
+            </svg>
+          </Button>
+          <Button href="/contact" variant="secondary" size="lg">
+            <span>Talk to Our Team</span>
+          </Button>
+        </div>
+
+        <div class="mt-12 pt-8 border-t border-[#B7C8DC]/15 grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-2xl hero-animate hero-animate-delay-3">
+          <div class="border-l-2 border-[#21C8E8]/60 pl-3">
+            <p class="text-xs font-semibold uppercase tracking-wider text-white">Enterprise Networking</p>
+            <p class="text-xs text-[#8CA2BD] mt-0.5">LAN, WAN & Wi-Fi</p>
+          </div>
+          <div class="border-l-2 border-[#1457C5] pl-3">
+            <p class="text-xs font-semibold uppercase tracking-wider text-white">Cloud & Security</p>
+            <p class="text-xs text-[#8CA2BD] mt-0.5">Hybrid & Firewalls</p>
+          </div>
+          <div class="border-l-2 border-[#21C8E8]/60 pl-3">
+            <p class="text-xs font-semibold uppercase tracking-wider text-white">AI & Automation</p>
+            <p class="text-xs text-[#8CA2BD] mt-0.5">Smart Workflows</p>
+          </div>
+          <div class="border-l-2 border-[#1457C5] pl-3">
+            <p class="text-xs font-semibold uppercase tracking-wider text-white">Digital Solutions</p>
+            <p class="text-xs text-[#8CA2BD] mt-0.5">Web, Apps & Growth</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. ABOUT RADHE IT NETWORKS -->
+  <section class="py-20 sm:py-24 bg-[#0B1F3A] border-b border-[#B7C8DC]/12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+        <div class="lg:col-span-6 space-y-5 reveal-on-scroll">
+          <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#21C8E8]">
+            <span class="w-5 h-[2px] bg-[#21C8E8]" aria-hidden="true"></span>
+            <span>ABOUT RADHE IT NETWORKS</span>
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-bold text-white leading-tight">
+            {SITE_CONFIG.positioningStatement}
+          </h2>
+          <p class="text-base sm:text-lg text-[#B7C8DC] leading-relaxed">
+            RADHE IT NETWORKS is an enterprise technology and digital solutions provider helping businesses connect physical infrastructure, secure critical networks, modernize cloud environments, and adopt practical AI automation.
+          </p>
+          <p class="text-base text-[#B7C8DC] leading-relaxed">
+            By bringing networking, Industrial IoT, cybersecurity, cloud, AI solutions, and web/mobile engineering together under one roof, we enable organizations to operate with greater agility, reliability, and clarity.
+          </p>
+          <div class="pt-2">
+            <Button href="/about" variant="outline" size="md">
+              <span>About Our Company</span>
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
+            </Button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 reveal-on-scroll">
+          <div class="relative rounded-2xl overflow-hidden border border-[#B7C8DC]/18 bg-[#10243C] shadow-[0_24px_64px_-16px_rgba(2,8,20,0.85)]">
+            <Image
+              src={aboutImg}
+              alt="RADHE IT NETWORKS enterprise command and technology integration environment"
+              class="w-full aspect-[16/10] object-cover"
+              loading="lazy"
+              decoding="async"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#071426]/85 via-transparent to-transparent" aria-hidden="true"></div>
+            <div class="absolute bottom-5 left-5 right-5">
+              <p class="text-xs font-semibold uppercase tracking-wider text-[#21C8E8]">
+                Unified Enterprise Technology
+              </p>
+              <p class="text-sm font-medium text-white">
+                Infrastructure · Cloud · Cybersecurity · AI Automation · Digital Platforms
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. CORE TECHNOLOGY SERVICES (ALL 8 CATEGORIES) -->
+  <section class="py-20 sm:py-24 bg-[#071426]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <SectionHeading
+          eyebrow="CORE TECHNOLOGY SERVICES"
+          title="Eight Integrated Pillars for Modern Enterprise Operations"
+          description="Explore our complete service portfolio spanning network architecture, Industrial IoT, security, cloud services, AI automation, and digital growth."
+        />
+        <div class="shrink-0">
+          <Button href="/services" variant="secondary" size="md">
+            <span>All 8 Services</span>
+          </Button>
+        </div>
+      </div>
+
+      <div class="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        {
+          SERVICES.map((service) => (
+            <ServiceCard service={service} maxCapabilities={0} />
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. AI-POWERED SOLUTIONS & INNOVATION -->
+  <section class="py-20 sm:py-24 bg-[#0B1F3A] border-t border-[#B7C8DC]/12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="enterprise-glass rounded-3xl p-8 sm:p-12 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center reveal-on-scroll">
+        <div class="lg:col-span-7 space-y-5">
+          <span class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#21C8E8]">
+            <span class="w-5 h-[2px] bg-[#21C8E8]" aria-hidden="true"></span>
+            AI-POWERED SOLUTIONS & INNOVATION
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-white leading-tight">
+            Make Your Business Smarter with AI.
+          </h2>
+          <p class="text-base text-[#B7C8DC] leading-relaxed">
+            Integrate practical AI workflows across customer support, internal operations, documents, and business intelligence—using reliable third-party AI APIs and custom web and mobile development.
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 text-sm text-[#B7C8DC]">
+            <div class="flex items-center gap-2.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#21C8E8] shrink-0" aria-hidden="true"></span>
+              <span>AI Chatbots & WhatsApp Assistants</span>
+            </div>
+            <div class="flex items-center gap-2.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#21C8E8] shrink-0" aria-hidden="true"></span>
+              <span>Business Process Automation</span>
+            </div>
+            <div class="flex items-center gap-2.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#21C8E8] shrink-0" aria-hidden="true"></span>
+              <span>Document Intelligence & Extraction</span>
+            </div>
+            <div class="flex items-center gap-2.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#21C8E8] shrink-0" aria-hidden="true"></span>
+              <span>AI Data Analytics & Smart Portals</span>
+            </div>
+          </div>
+          <div class="pt-3 flex flex-wrap gap-4">
+            <Button href="/services/ai-solutions" variant="primary" size="md">
+              <span>Explore AI Solutions</span>
+            </Button>
+            <Button href="/contact?service=AI%20Solutions%20%26%20Intelligent%20Automation" variant="outline" size="md">
+              <span>Discuss Your AI Project</span>
+            </Button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 space-y-4">
+          <div class="rounded-2xl bg-[#071426]/80 border border-[#B7C8DC]/16 p-5">
+            <p class="text-xs font-semibold uppercase tracking-wider text-[#21C8E8]">6-Stage AI Delivery</p>
+            <p class="mt-1.5 text-sm text-[#B7C8DC] leading-relaxed">
+              Requirement Analysis → Opportunity Identification → Architecture → Integration → Testing → Continuous Improvement.
+            </p>
+          </div>
+          <div class="rounded-2xl bg-[#071426]/80 border border-[#B7C8DC]/16 p-5">
+            <p class="text-xs font-semibold uppercase tracking-wider text-[#21C8E8]">Integrated Web & Mobile AI</p>
+            <p class="mt-1.5 text-sm text-[#B7C8DC] leading-relaxed">
+              Embed intelligent search, automated reporting, and conversational assistants directly inside business applications.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. ENTERPRISE NETWORKING & INFRASTRUCTURE -->
+  <section class="py-20 sm:py-24 bg-[#071426] border-t border-[#B7C8DC]/12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+        <div class="lg:col-span-6 reveal-on-scroll">
+          <div class="rounded-2xl overflow-hidden border border-[#B7C8DC]/18 bg-[#10243C] shadow-[0_24px_60px_-16px_rgba(2,8,20,0.85)]">
+            <Image
+              src={networkImg}
+              alt="Enterprise fiber cabling, routers, and switching infrastructure"
+              class="w-full aspect-[16/10] object-cover"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 space-y-5 reveal-on-scroll">
+          <span class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#21C8E8]">
+            <span class="w-5 h-[2px] bg-[#21C8E8]" aria-hidden="true"></span>
+            ENTERPRISE NETWORKING & INFRASTRUCTURE
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-white leading-tight">
+            Resilient Connectivity From Core Switching to Industrial Edge
+          </h2>
+          <p class="text-base text-[#B7C8DC] leading-relaxed">
+            Every modern application, cloud service, and AI workflow depends on dependable underlying networks. We architect enterprise LAN/WAN, high-density wireless networks, Industrial IoT sensor backbones, and next-generation firewall perimeters.
+          </p>
+          <div class="flex flex-wrap gap-3 pt-2">
+            <Button href="/services/enterprise-networking" variant="primary" size="md">
+              <span>Enterprise Networking</span>
+            </Button>
+            <Button href="/services/industrial-iot" variant="secondary" size="md">
+              <span>Industrial IoT</span>
+            </Button>
+            <Button href="/services/network-security" variant="secondary" size="md">
+              <span>Network Security</span>
+            </Button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. CLOUD AND DIGITAL TRANSFORMATION -->
+  <section class="py-20 sm:py-24 bg-[#0B1F3A] border-t border-[#B7C8DC]/12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+        <div class="lg:col-span-6 space-y-5 reveal-on-scroll lg:order-1 order-2">
+          <span class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#21C8E8]">
+            <span class="w-5 h-[2px] bg-[#21C8E8]" aria-hidden="true"></span>
+            CLOUD & DIGITAL TRANSFORMATION
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-white leading-tight">
+            Build, Scale and Grow Across Cloud, Web, Mobile & Search
+          </h2>
+          <p class="text-base text-[#B7C8DC] leading-relaxed">
+            Modernize legacy infrastructure with scalable cloud hosting, migration, backup, and disaster recovery—paired with corporate websites, custom web apps, Android/iOS mobile applications, and structured digital marketing.
+          </p>
+          <div class="flex flex-wrap gap-3 pt-2">
+            <Button href="/services/cloud-services" variant="primary" size="md">
+              <span>Explore Cloud Services</span>
+            </Button>
+            <Button href="/services/web-development" variant="secondary" size="md">
+              <span>Web Development</span>
+            </Button>
+            <Button href="/services/mobile-app-development" variant="secondary" size="md">
+              <span>Mobile Apps</span>
+            </Button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 reveal-on-scroll lg:order-2 order-1">
+          <div class="rounded-2xl overflow-hidden border border-[#B7C8DC]/18 bg-[#10243C] shadow-[0_24px_60px_-16px_rgba(2,8,20,0.85)]">
+            <Image
+              src={cloudImg}
+              alt="Enterprise cloud server infrastructure and hybrid networking"
+              class="w-full aspect-[16/10] object-cover"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. INDUSTRIES WE SERVE -->
+  <section class="py-20 sm:py-24 bg-[#071426] border-t border-[#B7C8DC]/12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <SectionHeading
+          eyebrow="INDUSTRIES WE SERVE"
+          title="Technology Solutions Across Nine Key Sectors"
+          description="Tailored infrastructure, cloud, security, AI, and digital platforms designed around sector-specific operational realities."
+        />
+        <div class="shrink-0">
+          <Button href="/industries" variant="outline" size="md">
+            <span>Explore All Industries</span>
+          </Button>
+        </div>
+      </div>
+
+      <div class="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+        {
+          INDUSTRIES.map((industry) => (
+            <IndustryCard industry={industry} compact={true} />
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. WHY CHOOSE RADHE IT NETWORKS -->
+  <section class="py-20 sm:py-24 bg-[#0B1F3A] border-t border-[#B7C8DC]/12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <SectionHeading
+        eyebrow="WHY CHOOSE RADHE IT NETWORKS"
+        title="Engineered for Reliability, Security, and Digital Innovation"
+        description="A practical, architecture-first approach focused on long-term operational value."
+        align="center"
+      />
+
+      <div class="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {
+          WHY_CHOOSE_US.map((item) => (
+            <div class="enterprise-card rounded-2xl p-6 sm:p-7 reveal-on-scroll">
+              <div class="w-10 h-10 rounded-xl bg-[#1457C5]/20 border border-[#21C8E8]/35 text-[#21C8E8] flex items-center justify-center mb-4">
+                <ServiceIcon name={item.icon} class="w-5 h-5" />
+              </div>
+              <h3 class="text-lg font-bold text-white leading-snug">
+                {item.title}
+              </h3>
+              <p class="mt-2.5 text-sm text-[#B7C8DC] leading-relaxed">
+                {item.description}
+              </p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. OUR TECHNOLOGY APPROACH -->
+  <section class="py-20 sm:py-24 bg-[#071426] border-t border-[#B7C8DC]/12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <SectionHeading
+        eyebrow="OUR TECHNOLOGY APPROACH"
+        title="Structured Delivery From Assessment to Ongoing Support"
+        description="Consistent engineering discipline across infrastructure, cloud, AI automation, and digital software."
+      />
+
+      <div class="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {
+          APPROACH_STEPS.map((item) => (
+            <div class="enterprise-card rounded-2xl p-6 reveal-on-scroll">
+              <span class="text-2xl font-extrabold text-[#21C8E8] font-display">
+                {item.step}
+              </span>
+              <h3 class="mt-3 text-lg font-bold text-white">{item.title}</h3>
+              <p class="mt-2 text-sm text-[#B7C8DC] leading-relaxed">
+                {item.description}
+              </p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. CONSULTATION CTA -->
+  <ContactCtaSection
+    heading="Let's Build What Your Business Needs Next."
+    description="Share your enterprise networking, cloud, AI automation, security, or digital project requirements with our team."
+    buttonLabel="Talk to Our Team"
+    href="/contact"
+    secondaryHref="/services"
+    secondaryLabel="Explore Our Solutions"
+  />
+</MainLayout>

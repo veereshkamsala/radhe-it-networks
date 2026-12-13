@@ -1,0 +1,70 @@
+---
+import { Image } from 'astro:assets';
+import type { IndustryItem } from '@/types';
+import ServiceIcon from '@/components/common/ServiceIcon.astro';
+
+interface Props {
+  industry: IndustryItem;
+  compact?: boolean;
+}
+
+const { industry, compact = false } = Astro.props;
+---
+
+<article class="enterprise-card rounded-2xl overflow-hidden flex flex-col h-full group reveal-on-scroll">
+  <div class="relative aspect-[16/10] overflow-hidden bg-[#071426]">
+    <Image
+      src={industry.image}
+      alt={industry.imageAlt}
+      class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+      loading="lazy"
+      decoding="async"
+    />
+    <div class="absolute inset-0 bg-gradient-to-t from-[#10243C] via-[#10243C]/25 to-transparent" aria-hidden="true"></div>
+    <div class="absolute bottom-3.5 left-4 w-10 h-10 rounded-lg bg-[#071426]/90 border border-[#B7C8DC]/20 flex items-center justify-center text-[#21C8E8] shadow-md">
+      <ServiceIcon name={industry.iconName} class="w-5 h-5" />
+    </div>
+  </div>
+
+  <div class="p-6 flex flex-col flex-1">
+    <h3 class="text-lg sm:text-xl font-bold text-white leading-snug">
+      {industry.title}
+    </h3>
+    <p class="mt-1 text-xs font-medium text-[#21C8E8]">
+      {industry.subtitle}
+    </p>
+    <p class="mt-3 text-sm text-[#B7C8DC] leading-relaxed flex-1">
+      {industry.description}
+    </p>
+
+    {
+      !compact && (
+        <div class="mt-4 pt-4 border-t border-[#B7C8DC]/12">
+          <div class="flex flex-wrap gap-2">
+            {industry.applicableServices.map((svc) => (
+              <a
+                href={svc.href}
+                class="text-xs px-2.5 py-1 rounded-md bg-[#0B1F3A] text-[#B7C8DC] hover:text-white border border-[#B7C8DC]/15 hover:border-[#21C8E8]/45 transition-colors"
+              >
+                {svc.label}
+              </a>
+            ))}
+          </div>
+        </div>
+      )
+    }
+
+    <div class="mt-5 pt-4 border-t border-[#B7C8DC]/10">
+      <a
+        href="/industries"
+        class="inline-flex items-center gap-2 text-sm font-semibold text-[#21C8E8] hover:text-white transition-colors"
+      >
+        <span>Explore Solutions</span>
+        <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 12h14" />
+          <path d="m12 5 7 7-7 7" />
+        </svg>
+      </a>
+    </div>
+  </div>
+</article>

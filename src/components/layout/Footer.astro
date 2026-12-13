@@ -1,0 +1,151 @@
+---
+import { SITE_CONFIG } from '@/config/site';
+import { CONTACT_CONFIG } from '@/config/contact';
+import { FOOTER_QUICK_LINKS, SERVICE_NAV_ITEMS } from '@/config/navigation';
+import { getActiveSocialLinks } from '@/config/social';
+
+const socialLinks = getActiveSocialLinks();
+---
+
+<footer class="bg-[#0B1F3A] border-t border-[#B7C8DC]/14 text-[#B7C8DC]">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
+      <!-- Column 1: Company -->
+      <div class="lg:col-span-4 space-y-4">
+        <a href="/" class="inline-block focus-visible:outline-2 focus-visible:outline-[#21C8E8] rounded-md">
+          <img
+            src={SITE_CONFIG.logoPath}
+            alt={SITE_CONFIG.logoAlt}
+            width="180"
+            height="60"
+            class="h-10 w-auto object-contain"
+            loading="lazy"
+            decoding="async"
+          />
+        </a>
+        <p class="text-xs font-semibold uppercase tracking-[0.16em] text-[#21C8E8]">
+          {SITE_CONFIG.brandName}
+        </p>
+        <p class="text-sm leading-relaxed text-[#B7C8DC] max-w-sm">
+          {SITE_CONFIG.tagline}
+        </p>
+      </div>
+
+      <!-- Column 2: Quick Links -->
+      <div class="lg:col-span-2">
+        <h3 class="text-sm font-semibold uppercase tracking-wider text-white mb-4">
+          Quick Links
+        </h3>
+        <ul class="space-y-2.5 text-sm">
+          {
+            FOOTER_QUICK_LINKS.map((link) => (
+              <li>
+                <a href={link.href} class="hover:text-[#21C8E8] transition-colors">
+                  {link.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <!-- Column 3: Our Services -->
+      <div class="lg:col-span-3">
+        <h3 class="text-sm font-semibold uppercase tracking-wider text-white mb-4">
+          Our Services
+        </h3>
+        <ul class="space-y-2.5 text-sm">
+          {
+            SERVICE_NAV_ITEMS.map((service) => (
+              <li>
+                <a href={service.href} class="hover:text-[#21C8E8] transition-colors">
+                  {service.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <!-- Column 4: Contact Information & Social Media -->
+      <div class="lg:col-span-3 space-y-4">
+        <h3 class="text-sm font-semibold uppercase tracking-wider text-white mb-4">
+          Contact Information
+        </h3>
+        <ul class="space-y-3 text-sm">
+          <li class="flex items-start gap-2.5">
+            <svg class="w-4 h-4 text-[#21C8E8] mt-1 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect width="20" height="16" x="2" y="4" rx="2" />
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+            </svg>
+            <a href={`mailto:${CONTACT_CONFIG.businessEmail}`} class="hover:text-[#21C8E8] transition-colors break-all">
+              {CONTACT_CONFIG.businessEmail}
+            </a>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <svg class="w-4 h-4 text-[#21C8E8] mt-1 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+            <span>{CONTACT_CONFIG.officialAddress}</span>
+          </li>
+        </ul>
+
+        {
+          socialLinks.length > 0 && (
+            <div class="pt-2">
+              <p class="text-xs font-semibold uppercase tracking-wider text-white/80 mb-2.5">
+                Social Media
+              </p>
+              <div class="flex items-center gap-2.5">
+                {socialLinks.map((social) => (
+                  <a
+                    href={social.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Radhe IT Networks on ${social.label}`}
+                    class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-[#10243C] border border-[#B7C8DC]/20 text-[#B7C8DC] hover:text-[#21C8E8] hover:border-[#21C8E8]/50 transition-colors"
+                  >
+                    {social.id === 'instagram' && (
+                      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                        <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+                      </svg>
+                    )}
+                    {social.id === 'facebook' && (
+                      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+                      </svg>
+                    )}
+                    {social.id === 'youtube' && (
+                      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17" />
+                        <path d="m10 15 5-3-5-3z" />
+                      </svg>
+                    )}
+                  </a>
+                ))}
+              </div>
+            </div>
+          )
+        }
+      </div>
+    </div>
+
+    <!-- Development Credit & Copyright -->
+    <div class="mt-12 pt-8 border-t border-[#B7C8DC]/12 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#8CA2BD]">
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5">
+        <span>{SITE_CONFIG.copyrightText}</span>
+        <span class="hidden sm:inline text-[#B7C8DC]/30">|</span>
+        <a href="/privacy-policy" class="hover:text-[#21C8E8] transition-colors">
+          Privacy Policy
+        </a>
+      </div>
+
+      <div>
+        <span>{SITE_CONFIG.developmentCredit}</span>
+      </div>
+    </div>
+  </div>
+</footer>

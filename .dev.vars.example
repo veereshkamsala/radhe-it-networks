@@ -1,0 +1,10 @@
+# Configure at least one contact delivery provider in Cloudflare Pages -> Settings -> Environment Variables
+# Never commit real API keys or webhook URLs to version control.
+
+# Option 1: Resend Email API
+RESEND_API_KEY=
+CONTACT_TO_EMAIL=veereshk@radheitnetworks.com
+CONTACT_FROM_EMAIL=Radhe IT Networks <noreply@radheitnetworks.com>
+
+# Option 2: Server-side JSON Webhook (e.g., Google Apps Script / CRM webhook)
+CONTACT_WEBHOOK_URL=

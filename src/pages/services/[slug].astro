@@ -1,0 +1,56 @@
+---
+import MainLayout from '@/layouts/MainLayout.astro';
+import ServiceDetailView from '@/components/services/ServiceDetailView.astro';
+import { SERVICES } from '@/config/services';
+import { SITE_CONFIG } from '@/config/site';
+import type { ServiceItem } from '@/types';
+
+export function getStaticPaths() {
+  const dedicatedPages = new Set(['ai-solutions', 'cloud-services']);
+  return SERVICES.filter((service) => !dedicatedPages.has(service.slug)).map((service) => ({
+    params: { slug: service.slug },
+    props: { service },
+  }));
+}
+
+interface Props {
+  service: ServiceItem;
+}
+
+const { service } = Astro.props;
+
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: service.title,
+  description: service.seo.description,
+  provider: {
+    '@type': 'Organization',
+    name: SITE_CONFIG.brandName,
+    url: SITE_CONFIG.siteUrl,
+  },
+  url: new URL(service.href, SITE_CONFIG.siteUrl).toString(),
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: service.faqs.map((faq) => ({
+    '@type': 'Question',
+    name: faq.question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: faq.answer,
+    },
+  })),
+};
+---
+
+<MainLayout
+  title={service.seo.title}
+  description={service.seo.description}
+  canonicalPath={service.href}
+  structuredData={[serviceSchema, faqSchema]}
+>
+  <ServiceDetailView service={service} />
+</MainLayout>

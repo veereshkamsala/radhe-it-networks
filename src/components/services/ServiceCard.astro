@@ -1,0 +1,80 @@
+---
+import { Image } from 'astro:assets';
+import type { ServiceItem } from '@/types';
+import ServiceIcon from '@/components/common/ServiceIcon.astro';
+
+interface Props {
+  service: ServiceItem;
+  showNumber?: boolean;
+  maxCapabilities?: number;
+}
+
+const { service, showNumber = true, maxCapabilities = 3 } = Astro.props;
+const capabilitiesPreview = service.capabilities.slice(0, maxCapabilities);
+---
+
+<article class="enterprise-card rounded-2xl overflow-hidden flex flex-col h-full group reveal-on-scroll">
+  <a href={service.href} class="relative aspect-[16/9] overflow-hidden bg-[#071426] block focus:outline-none">
+    <Image
+      src={service.image}
+      alt={service.imageAlt}
+      class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+      loading="lazy"
+      decoding="async"
+    />
+    <div class="absolute inset-0 bg-gradient-to-t from-[#10243C] via-[#10243C]/20 to-transparent" aria-hidden="true"></div>
+    {
+      showNumber && (
+        <span class="absolute top-3.5 left-4 px-2.5 py-1 rounded-md text-xs font-semibold tracking-wider bg-[#071426]/85 text-[#21C8E8] border border-[#21C8E8]/30 backdrop-blur-sm">
+          {service.number}
+        </span>
+      )
+    }
+    <div class="absolute bottom-3.5 left-4 w-10 h-10 rounded-lg bg-[#071426]/90 border border-[#B7C8DC]/20 flex items-center justify-center text-[#21C8E8] shadow-md">
+      <ServiceIcon name={service.iconName} class="w-5 h-5" />
+    </div>
+  </a>
+
+  <div class="p-6 flex flex-col flex-1">
+    <h3 class="text-lg sm:text-xl font-bold text-white leading-snug group-hover:text-[#21C8E8] transition-colors">
+      <a href={service.href} class="focus:outline-none">
+        {service.title}
+      </a>
+    </h3>
+    <p class="mt-2.5 text-sm text-[#B7C8DC] leading-relaxed">
+      {service.shortDescription}
+    </p>
+
+    {
+      capabilitiesPreview.length > 0 && (
+        <ul class="mt-4 space-y-2 border-t border-[#B7C8DC]/12 pt-4 flex-1">
+          {capabilitiesPreview.map((cap) => (
+            <li class="flex items-start gap-2.5 text-xs sm:text-sm text-[#B7C8DC]">
+              <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#21C8E8] shrink-0" aria-hidden="true"></span>
+              <span>{cap.title}</span>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+
+    <div class="mt-5 pt-4 border-t border-[#B7C8DC]/10 flex items-center justify-between gap-4">
+      <a
+        href={service.href}
+        class="inline-flex items-center gap-2 text-sm font-semibold text-[#21C8E8] hover:text-white transition-colors"
+      >
+        <span>Learn More</span>
+        <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 12h14" />
+          <path d="m12 5 7 7-7 7" />
+        </svg>
+      </a>
+      <a
+        href={`/contact?service=${encodeURIComponent(service.enquiryValue)}`}
+        class="text-xs font-medium text-[#B7C8DC] hover:text-[#21C8E8] transition-colors"
+      >
+        Enquire
+      </a>
+    </div>
+  </div>
+</article>

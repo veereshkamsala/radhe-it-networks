@@ -1,0 +1,277 @@
+---
+import { Image } from 'astro:assets';
+import MainLayout from '@/layouts/MainLayout.astro';
+import PageHero from '@/components/common/PageHero.astro';
+import SectionHeading from '@/components/common/SectionHeading.astro';
+import Button from '@/components/common/Button.astro';
+import ServiceCard from '@/components/services/ServiceCard.astro';
+import ContactCtaSection from '@/components/common/ContactCtaSection.astro';
+import { getRelatedServices, getServiceBySlug } from '@/config/services';
+import { SITE_CONFIG } from '@/config/site';
+
+const service = getServiceBySlug('cloud-services')!;
+const relatedServices = getRelatedServices(service.relatedSlugs);
+const enquiryHref = `/contact?service=${encodeURIComponent(service.enquiryValue)}`;
+
+const CLOUD_CATEGORIES = [
+  {
+    title: 'Cloud Infrastructure Solutions',
+    description:
+      'Right-sized virtual compute, storage, and application environments architected for business reliability.',
+  },
+  {
+    title: 'Cloud Migration',
+    description:
+      'Structured transition of legacy workloads, files, and business applications into modern cloud hosting.',
+  },
+  {
+    title: 'Cloud Hosting',
+    description:
+      'Dependable hosting configurations for corporate websites, web portals, APIs, and line-of-business software.',
+  },
+  {
+    title: 'Cloud Server Management',
+    description:
+      'Ongoing server provisioning, OS maintenance, configuration tuning, and operational oversight.',
+  },
+  {
+    title: 'Cloud Storage and Backup',
+    description:
+      'Structured off-site data retention, automated backup schedules, and encrypted storage tiers.',
+  },
+  {
+    title: 'Cloud Networking',
+    description:
+      'Virtual private networks, subnet isolation, routing, and encrypted site-to-cloud connectivity.',
+  },
+  {
+    title: 'Hybrid Cloud Solutions',
+    description:
+      'Cohesive architectures connecting on-premise office servers and networks seamlessly with cloud workloads.',
+  },
+  {
+    title: 'Cloud Security',
+    description:
+      'Access control governance, firewall rules, encrypted transport, and disciplined cloud configuration hygiene.',
+  },
+  {
+    title: 'Business Continuity',
+    description:
+      'Resilient architecture patterns that help keep core applications and data accessible during disruptions.',
+  },
+  {
+    title: 'Disaster Recovery',
+    description:
+      'Planned failover strategies, recovery point workflows, and tested restoration procedures.',
+  },
+  {
+    title: 'Infrastructure Monitoring',
+    description:
+      'Continuous visibility into server health, uptime status, storage consumption, and network latency.',
+  },
+  {
+    title: 'Cloud Performance Optimization',
+    description:
+      'Workload tuning, caching, and resource alignment to improve responsiveness and cost discipline.',
+  },
+];
+
+const CLOUD_BENEFITS = [
+  {
+    title: 'Scalability',
+    description: 'Expand or adjust compute and storage capacity cleanly as user demand grows.',
+  },
+  {
+    title: 'Flexibility',
+    description: 'Support distributed teams and hybrid on-premise/cloud workflows effortlessly.',
+  },
+  {
+    title: 'Infrastructure Modernization',
+    description: 'Move past aging single-server limitations with resilient virtualized environments.',
+  },
+  {
+    title: 'Operational Efficiency',
+    description: 'Streamline server administration, provisioning, and routine maintenance.',
+  },
+  {
+    title: 'Data Availability',
+    description: 'Keep business files, portals, and backups reliably accessible when teams need them.',
+  },
+  {
+    title: 'Business Continuity',
+    description: 'Strengthen resilience against local hardware failures or unexpected outages.',
+  },
+  {
+    title: 'Improved Infrastructure Management',
+    description: 'Centralized monitoring and cleaner architecture governance across environments.',
+  },
+];
+
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'Cloud Services & Infrastructure Solutions',
+  description: service.seo.description,
+  provider: {
+    '@type': 'Organization',
+    name: SITE_CONFIG.brandName,
+    url: SITE_CONFIG.siteUrl,
+  },
+  url: new URL(service.href, SITE_CONFIG.siteUrl).toString(),
+};
+---
+
+<MainLayout
+  title={service.seo.title}
+  description={service.seo.description}
+  canonicalPath={service.href}
+  structuredData={serviceSchema}
+>
+  <PageHero
+    eyebrow="CLOUD SERVICES & INFRASTRUCTURE SOLUTIONS"
+    title="Build, Scale and Secure Your Business in the Cloud."
+    description="Modernize your IT infrastructure with scalable cloud solutions, secure hosting, cloud migration and intelligent infrastructure management."
+    breadcrumbs={[
+      { label: 'Home', href: '/' },
+      { label: 'Services', href: '/services' },
+      { label: 'Cloud Services' },
+    ]}
+    image={service.image}
+    imageAlt={service.imageAlt}
+  >
+    <div class="flex flex-wrap items-center gap-4">
+      <Button href={enquiryHref} variant="primary" size="lg">
+        <span>Explore Cloud Solutions</span>
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <path d="M5 12h14" />
+          <path d="m12 5 7 7-7 7" />
+        </svg>
+      </Button>
+      <Button href="#cloud-capabilities" variant="secondary" size="lg">
+        <span>View Cloud Capabilities</span>
+      </Button>
+    </div>
+  </PageHero>
+
+  <!-- Introduction -->
+  <section class="py-16 sm:py-20 bg-[#0B1F3A]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <div class="lg:col-span-6 space-y-5 reveal-on-scroll">
+          <span class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#21C8E8]">
+            <span class="w-5 h-[2px] bg-[#21C8E8]" aria-hidden="true"></span>
+            CLOUD SERVICES & INFRASTRUCTURE SOLUTIONS
+          </span>
+          <h2 class="text-2xl sm:text-4xl font-bold text-white leading-tight">
+            Dependable Cloud Foundations Connected to Your Enterprise Network
+          </h2>
+          {
+            service.introParagraphs.map((p) => (
+              <p class="text-base text-[#B7C8DC] leading-relaxed">{p}</p>
+            ))
+          }
+          <div class="pt-2">
+            <Button href={enquiryHref} variant="outline" size="md">
+              <span>Explore Cloud Solutions</span>
+            </Button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 reveal-on-scroll">
+          <div class="rounded-2xl overflow-hidden border border-[#B7C8DC]/18 bg-[#10243C] shadow-[0_24px_60px_-16px_rgba(2,8,20,0.85)]">
+            <Image
+              src={service.image}
+              alt={service.imageAlt}
+              class="w-full aspect-[16/10] object-cover"
+              loading="eager"
+              decoding="async"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12 Cloud Service Categories -->
+  <section id="cloud-capabilities" class="py-16 sm:py-20 bg-[#071426] border-t border-[#B7C8DC]/12 scroll-mt-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <SectionHeading
+        eyebrow="CLOUD CAPABILITIES"
+        title="Comprehensive Cloud Services Portfolio"
+        description="End-to-end cloud architecture, migration, networking, continuity, and ongoing infrastructure management."
+      />
+
+      <div class="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {
+          CLOUD_CATEGORIES.map((item, idx) => (
+            <div class="enterprise-card rounded-2xl p-6 flex flex-col reveal-on-scroll">
+              <span class="text-xs font-bold tracking-widest text-[#21C8E8] mb-3">
+                {String(idx + 1).padStart(2, '0')}
+              </span>
+              <h3 class="text-lg font-bold text-white leading-snug">
+                {item.title}
+              </h3>
+              <p class="mt-2.5 text-sm text-[#B7C8DC] leading-relaxed">
+                {item.description}
+              </p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Benefits -->
+  <section class="py-16 sm:py-20 bg-[#0B1F3A] border-t border-[#B7C8DC]/12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <SectionHeading
+        eyebrow="KEY ADVANTAGES"
+        title="Why Modernize With Cloud Infrastructure"
+        description="Practical operational improvements across scalability, data resilience, and infrastructure visibility."
+      />
+
+      <div class="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {
+          CLOUD_BENEFITS.map((benefit, idx) => (
+            <div class={`enterprise-card rounded-2xl p-6 reveal-on-scroll ${idx === 6 ? 'sm:col-span-2 lg:col-span-1' : ''}`}>
+              <h3 class="text-base sm:text-lg font-bold text-white">
+                {benefit.title}
+              </h3>
+              <p class="mt-2 text-sm text-[#B7C8DC] leading-relaxed">
+                {benefit.description}
+              </p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Related Services -->
+  <section class="py-16 sm:py-20 bg-[#071426] border-t border-[#B7C8DC]/12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <SectionHeading
+        eyebrow="INTEGRATED SOLUTIONS"
+        title="Related Infrastructure & AI Services"
+        description="Connect cloud environments seamlessly with enterprise security, AI automation, and web platforms."
+      />
+
+      <div class="mt-10 grid grid-cols-1 md:grid-cols-3 gap-7">
+        {
+          relatedServices.map((rel) => (
+            <ServiceCard service={rel} maxCapabilities={3} />
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <ContactCtaSection
+    heading="Modernize Your Cloud & Hybrid Infrastructure"
+    description="Discuss cloud migration, hosting, backup, or hybrid networking requirements with our engineering team."
+    buttonLabel="Explore Cloud Solutions"
+    href={enquiryHref}
+    secondaryHref="/services"
+    secondaryLabel="View All Services"
+  />
+</MainLayout>

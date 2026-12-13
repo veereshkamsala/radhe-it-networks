@@ -1,0 +1,31 @@
+<button
+  id="scroll-to-top-btn"
+  type="button"
+  aria-label="Scroll to top"
+  class="fixed bottom-6 left-5 z-40 hidden items-center justify-center w-11 h-11 rounded-full bg-[#10243C]/95 text-[#B7C8DC] hover:text-white border border-[#B7C8DC]/20 hover:border-[#21C8E8]/55 shadow-lg backdrop-blur-md transition-all duration-200 cursor-pointer"
+>
+  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="m18 15-6-6-6 6" />
+  </svg>
+</button>
+
+<script>
+  const btn = document.getElementById('scroll-to-top-btn');
+  if (btn) {
+    const toggle = () => {
+      if (window.scrollY > 420) {
+        btn.classList.remove('hidden');
+        btn.classList.add('inline-flex');
+      } else {
+        btn.classList.add('hidden');
+        btn.classList.remove('inline-flex');
+      }
+    };
+    window.addEventListener('scroll', toggle, { passive: true });
+    toggle();
+    btn.addEventListener('click', () => {
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+    });
+  }
+</script>

@@ -1,0 +1,216 @@
+---
+import { Image } from 'astro:assets';
+import MainLayout from '@/layouts/MainLayout.astro';
+import PageHero from '@/components/common/PageHero.astro';
+import SectionHeading from '@/components/common/SectionHeading.astro';
+import Button from '@/components/common/Button.astro';
+import ServiceIcon from '@/components/common/ServiceIcon.astro';
+import ContactCtaSection from '@/components/common/ContactCtaSection.astro';
+import { SITE_CONFIG } from '@/config/site';
+import aboutImg from '@/assets/images/about-architecture.jpg';
+import enterpriseImg from '@/assets/images/enterprise-network.jpg';
+
+const CAPABILITIES = [
+  {
+    icon: 'Network',
+    title: 'Enterprise Networking',
+    description:
+      'Enterprise LAN and WAN architecture, routers and switches, high-density wireless networks, optimization, and monitoring.',
+  },
+  {
+    icon: 'Cpu',
+    title: 'Industrial IoT',
+    description:
+      'Connected field devices, sensor integration, remote equipment monitoring, data acquisition, and custom IoT dashboards.',
+  },
+  {
+    icon: 'ShieldCheck',
+    title: 'Network Security',
+    description:
+      'Next-generation firewall solutions, network segmentation, access control, encrypted VPNs, and security hardening.',
+  },
+  {
+    icon: 'Cloud',
+    title: 'Cloud Services',
+    description:
+      'Scalable cloud infrastructure, migration, hosting, server management, hybrid cloud networking, backup, and disaster recovery.',
+  },
+  {
+    icon: 'Sparkles',
+    title: 'AI Solutions & Intelligent Automation',
+    description:
+      'AI chatbots, business process automation, AI API integration, document intelligence, and smart web/mobile tools.',
+  },
+  {
+    icon: 'Globe',
+    title: 'Web, Mobile & Digital Marketing',
+    description:
+      'Corporate websites, custom web apps, Android/iOS mobile solutions, SEO, social media marketing, and digital branding.',
+  },
+];
+
+const CORE_VALUES = [
+  {
+    step: '01',
+    title: 'Business-Focused Approach',
+    description:
+      'We align architecture, cloud sizing, AI integrations, and digital engineering with real business workflows rather than unnecessary complexity.',
+  },
+  {
+    step: '02',
+    title: 'Practical Innovation',
+    description:
+      'We adopt modern cloud, IoT, and AI capabilities thoughtfully—integrating proven tools and platforms where they deliver measurable operational clarity.',
+  },
+  {
+    step: '03',
+    title: 'Operational Reliability',
+    description:
+      'Clean topologies, documented configurations, security hygiene, and resilient backups ensure infrastructure remains dependable over time.',
+  },
+  {
+    step: '04',
+    title: 'Continuous Improvement',
+    description:
+      'Through monitoring, performance tuning, and iterative software enhancements, we help client environments evolve alongside changing demands.',
+  },
+];
+---
+
+<MainLayout
+  title={`About | ${SITE_CONFIG.brandName}`}
+  description="Technology expertise and business-focused solutions from RADHE IT NETWORKS across enterprise networking, Industrial IoT, security, cloud services, AI automation, and digital development."
+  canonicalPath="/about"
+  ogImage="/images/radhe-it-networks-logo.png"
+>
+  <PageHero
+    eyebrow="ABOUT RADHE IT NETWORKS"
+    title="Technology Expertise. Business-Focused Solutions."
+    description="RADHE IT NETWORKS delivers integrated enterprise networking, Industrial IoT, cybersecurity, cloud infrastructure, AI automation, and digital solutions designed around real business reliability."
+    breadcrumbs={[
+      { label: 'Home', href: '/' },
+      { label: 'About' },
+    ]}
+    image={aboutImg}
+    imageAlt="RADHE IT NETWORKS enterprise technology architecture environment"
+  >
+    <div class="flex flex-wrap gap-4">
+      <Button href="/services" variant="primary" size="lg">
+        <span>Explore Our Solutions</span>
+      </Button>
+      <Button href="/contact" variant="secondary" size="lg">
+        <span>Talk to Our Team</span>
+      </Button>
+    </div>
+  </PageHero>
+
+  <!-- Company Introduction, Mission & Vision -->
+  <section class="py-16 sm:py-20 bg-[#0B1F3A]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+        <div class="lg:col-span-6 space-y-5 reveal-on-scroll">
+          <SectionHeading
+            eyebrow="WHO WE ARE"
+            title={SITE_CONFIG.positioningStatement}
+          />
+          <p class="text-base text-[#B7C8DC] leading-relaxed">
+            Modern organizations need technology partners who understand both foundational physical connectivity and modern intelligent software. RADHE IT NETWORKS bridges enterprise networking, Industrial IoT, network security, cloud services, AI-powered automation, and digital development under one cohesive engineering practice.
+          </p>
+          <p class="text-base text-[#B7C8DC] leading-relaxed">
+            Operating from Anantapur, Andhra Pradesh, we focus on clean technical architecture, disciplined implementation, and practical business outcomes across corporate, industrial, healthcare, educational, retail, and service environments.
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3">
+            <div class="rounded-2xl bg-[#10243C] border border-[#B7C8DC]/16 p-5">
+              <p class="text-xs font-semibold uppercase tracking-wider text-[#21C8E8]">Our Mission</p>
+              <p class="mt-2 text-sm text-[#B7C8DC] leading-relaxed">
+                To empower businesses with reliable networks, secure cloud infrastructure, practical AI automation, and modern digital platforms that simplify operations and support sustainable growth.
+              </p>
+            </div>
+            <div class="rounded-2xl bg-[#10243C] border border-[#B7C8DC]/16 p-5">
+              <p class="text-xs font-semibold uppercase tracking-wider text-[#21C8E8]">Our Vision</p>
+              <p class="mt-2 text-sm text-[#B7C8DC] leading-relaxed">
+                To be a trusted enterprise technology partner known for dependable infrastructure engineering, thoughtful innovation, and long-term client value.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 reveal-on-scroll">
+          <div class="rounded-2xl overflow-hidden border border-[#B7C8DC]/18 bg-[#10243C] shadow-[0_24px_60px_-16px_rgba(2,8,20,0.85)]">
+            <Image
+              src={enterpriseImg}
+              alt="Enterprise fiber and structured rack switching deployment"
+              class="w-full aspect-[16/10] object-cover"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Technology Capabilities -->
+  <section class="py-16 sm:py-20 bg-[#071426] border-t border-[#B7C8DC]/12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <SectionHeading
+        eyebrow="TECHNOLOGY CAPABILITIES"
+        title="Connected Infrastructure Meets Intelligent Digital Engineering"
+        description="Comprehensive capabilities designed to work together seamlessly across every layer of your business."
+      />
+
+      <div class="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {
+          CAPABILITIES.map((cap) => (
+            <div class="enterprise-card rounded-2xl p-6 sm:p-7 reveal-on-scroll">
+              <div class="w-11 h-11 rounded-xl bg-[#1457C5]/20 border border-[#21C8E8]/35 text-[#21C8E8] flex items-center justify-center mb-4">
+                <ServiceIcon name={cap.icon} class="w-5 h-5" />
+              </div>
+              <h3 class="text-lg font-bold text-white">{cap.title}</h3>
+              <p class="mt-2.5 text-sm text-[#B7C8DC] leading-relaxed">
+                {cap.description}
+              </p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Business-Focused Approach, Innovation, Reliability, Continuous Improvement -->
+  <section class="py-16 sm:py-20 bg-[#0B1F3A] border-t border-[#B7C8DC]/12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <SectionHeading
+        eyebrow="OUR PRINCIPLES"
+        title="How We Deliver Lasting Value"
+        description="Guided by business-focused engineering, innovation, reliability, and continuous improvement."
+      />
+
+      <div class="mt-12 grid grid-cols-1 md:grid-cols-2 gap-6">
+        {
+          CORE_VALUES.map((item) => (
+            <div class="enterprise-card rounded-2xl p-7 flex gap-5 reveal-on-scroll">
+              <span class="text-2xl font-extrabold text-[#21C8E8]/85 font-display shrink-0">
+                {item.step}
+              </span>
+              <div>
+                <h3 class="text-lg font-bold text-white">{item.title}</h3>
+                <p class="mt-2 text-sm sm:text-base text-[#B7C8DC] leading-relaxed">
+                  {item.description}
+                </p>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <ContactCtaSection
+    heading="Partner With RADHE IT NETWORKS"
+    description="Discuss your upcoming infrastructure, cloud, AI automation, or digital software initiatives with our team."
+    buttonLabel="Talk to Our Team"
+    href="/contact"
+  />
+</MainLayout>

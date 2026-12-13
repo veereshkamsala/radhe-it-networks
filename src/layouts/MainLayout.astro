@@ -1,0 +1,134 @@
+---
+import '@/styles/global.css';
+import Header from '@/components/layout/Header.astro';
+import Footer from '@/components/layout/Footer.astro';
+import ScrollToTop from '@/components/common/ScrollToTop.astro';
+import WhatsAppWidget from '@/components/contact/WhatsAppWidget.tsx';
+import { SITE_CONFIG } from '@/config/site';
+import { CONTACT_CONFIG } from '@/config/contact';
+import { getActiveSocialLinks } from '@/config/social';
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath?: string;
+  ogImage?: string;
+  structuredData?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const {
+  title,
+  description,
+  canonicalPath = Astro.url.pathname,
+  ogImage = '/images/radhe-it-networks-logo.png',
+  structuredData,
+} = Astro.props;
+
+const normalizedPath = canonicalPath === '/' ? '/' : canonicalPath.replace(/\/+$/, '');
+const canonicalUrl = new URL(normalizedPath, SITE_CONFIG.siteUrl).toString();
+const ogImageUrl = new URL(ogImage, SITE_CONFIG.siteUrl).toString();
+const sameAs = getActiveSocialLinks().map((item) => item.url);
+
+const organizationSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  name: CONTACT_CONFIG.businessName,
+  description: SITE_CONFIG.description,
+  url: SITE_CONFIG.siteUrl,
+  logo: new URL(SITE_CONFIG.logoPath, SITE_CONFIG.siteUrl).toString(),
+  email: CONTACT_CONFIG.businessEmail,
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: CONTACT_CONFIG.city,
+    postalCode: CONTACT_CONFIG.postalCode,
+    addressRegion: CONTACT_CONFIG.region,
+    addressCountry: CONTACT_CONFIG.countryCode,
+  },
+  sameAs,
+};
+
+const schemas = structuredData
+  ? Array.isArray(structuredData)
+    ? [organizationSchema, ...structuredData]
+    : [organizationSchema, structuredData]
+  : [organizationSchema];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content={SITE_CONFIG.themeColor} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE_CONFIG.brandName} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <!-- Optimized Google Fonts: Inter & Manrope -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    {
+      schemas.map((schema) => (
+        <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+      ))
+    }
+  </head>
+  <body>
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-[#21C8E8] focus:text-[#071426] focus:font-semibold"
+    >
+      Skip to main content
+    </a>
+
+    <Header currentPath={normalizedPath} />
+
+    <main id="main-content">
+      <slot />
+    </main>
+
+    <Footer />
+    <ScrollToTop />
+    <WhatsAppWidget client:idle />
+
+    <script>
+      const revealEls = document.querySelectorAll('.reveal-on-scroll');
+      if ('IntersectionObserver' in window && revealEls.length > 0) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.08, rootMargin: '0px 0px -32px 0px' }
+        );
+        revealEls.forEach((el) => observer.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add('is-visible'));
+      }
+    </script>
+  </body>
+</html>

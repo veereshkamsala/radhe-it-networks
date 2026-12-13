@@ -1,0 +1,142 @@
+---
+import { Image } from 'astro:assets';
+import MainLayout from '@/layouts/MainLayout.astro';
+import PageHero from '@/components/common/PageHero.astro';
+import Button from '@/components/common/Button.astro';
+import ServiceIcon from '@/components/common/ServiceIcon.astro';
+import ContactCtaSection from '@/components/common/ContactCtaSection.astro';
+import { INDUSTRIES } from '@/config/industries';
+import { SITE_CONFIG } from '@/config/site';
+import heroImg from '@/assets/images/industry-corporate.jpg';
+---
+
+<MainLayout
+  title={`Industries We Serve | ${SITE_CONFIG.brandName}`}
+  description="Technology, cloud, AI automation, security, and digital solutions for Manufacturing, Corporate Enterprises, SMBs, Healthcare, Education, Retail, Logistics, Industrial Operations, and Professional Services."
+  canonicalPath="/industries"
+  ogImage="/images/radhe-it-networks-logo.png"
+>
+  <PageHero
+    eyebrow="INDUSTRIES WE SERVE"
+    title="Connecting Industries. Empowering Intelligence."
+    description="Every sector presents distinct operational requirements across connectivity, security, cloud scalability, AI automation, and customer digital engagement. Explore how our solutions apply to your industry."
+    breadcrumbs={[
+      { label: 'Home', href: '/' },
+      { label: 'Industries' },
+    ]}
+    image={heroImg}
+    imageAlt="Connected corporate and industrial facilities"
+  >
+    <div class="flex flex-wrap gap-2.5">
+      {
+        INDUSTRIES.map((industry) => (
+          <a
+            href={`#${industry.slug}`}
+            class="px-3.5 py-2 rounded-lg bg-[#10243C]/90 hover:bg-[#1457C5]/35 border border-[#B7C8DC]/20 hover:border-[#21C8E8]/55 text-xs font-medium text-[#B7C8DC] hover:text-white transition-colors"
+          >
+            {industry.title}
+          </a>
+        ))
+      }
+    </div>
+  </PageHero>
+
+  <!-- Dedicated Sector Sections -->
+  <section class="py-14 sm:py-20 bg-[#0B1F3A]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 sm:space-y-16">
+      {
+        INDUSTRIES.map((industry, index) => {
+          const isEven = index % 2 === 0;
+          const contactQuery = `/contact?service=${encodeURIComponent(
+            industry.applicableServices[0].label === 'AI Solutions'
+              ? 'AI Solutions & Intelligent Automation'
+              : industry.applicableServices[0].label
+          )}`;
+          return (
+            <article
+              id={industry.slug}
+              class="enterprise-card rounded-3xl overflow-hidden scroll-mt-24 reveal-on-scroll"
+            >
+              <div class="grid grid-cols-1 lg:grid-cols-12 items-stretch">
+                <div class={`lg:col-span-5 relative min-h-[260px] lg:min-h-full bg-[#071426] ${isEven ? 'lg:order-1' : 'lg:order-2'}`}>
+                  <Image
+                    src={industry.image}
+                    alt={industry.imageAlt}
+                    class="w-full h-full object-cover"
+                    loading={index < 2 ? 'eager' : 'lazy'}
+                    decoding="async"
+                  />
+                  <div class="absolute inset-0 bg-gradient-to-t from-[#10243C]/70 via-transparent to-transparent lg:bg-none" aria-hidden="true"></div>
+                </div>
+
+                <div class={`lg:col-span-7 p-7 sm:p-10 flex flex-col justify-between ${isEven ? 'lg:order-2' : 'lg:order-1'}`}>
+                  <div>
+                    <div class="flex items-center gap-3 mb-4">
+                      <div class="w-10 h-10 rounded-xl bg-[#1457C5]/20 border border-[#21C8E8]/35 text-[#21C8E8] flex items-center justify-center shrink-0">
+                        <ServiceIcon name={industry.iconName} class="w-5 h-5" />
+                      </div>
+                      <div>
+                        <span class="text-xs font-semibold uppercase tracking-[0.16em] text-[#21C8E8]">
+                          Sector 0{index + 1}
+                        </span>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-white leading-tight">
+                          {industry.title}
+                        </h2>
+                      </div>
+                    </div>
+
+                    <p class="text-xs sm:text-sm font-medium text-[#21C8E8]/90 mb-3">
+                      {industry.subtitle}
+                    </p>
+                    <p class="text-sm sm:text-base text-[#B7C8DC] leading-relaxed">
+                      {industry.description}
+                    </p>
+
+                    <div class="mt-6">
+                      <h3 class="text-xs font-semibold uppercase tracking-wider text-white mb-3">
+                        Technology Applications & Solutions
+                      </h3>
+                      <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        {industry.requirements.map((req) => (
+                          <li class="flex items-start gap-2 text-xs sm:text-sm text-[#B7C8DC]">
+                            <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#21C8E8] shrink-0" aria-hidden="true"></span>
+                            <span>{req}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+
+                  <div class="mt-7 pt-6 border-t border-[#B7C8DC]/14 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <span class="text-xs text-[#8CA2BD] mr-1">Applicable Solutions:</span>
+                      {industry.applicableServices.map((svc) => (
+                        <a
+                          href={svc.href}
+                          class="text-xs px-2.5 py-1 rounded-md bg-[#071426] border border-[#B7C8DC]/18 hover:border-[#21C8E8]/50 text-[#B7C8DC] hover:text-white transition-colors"
+                        >
+                          {svc.label}
+                        </a>
+                      ))}
+                    </div>
+
+                    <Button href={contactQuery} variant="primary" size="sm" class="shrink-0">
+                      <span>Discuss Your Project</span>
+                    </Button>
+                  </div>
+                </div>
+              </div>
+            </article>
+          );
+        })
+      }
+    </div>
+  </section>
+
+  <ContactCtaSection
+    heading="Planning Infrastructure, Cloud, or AI Transformation?"
+    description="Speak with our team to explore networking, security, Industrial IoT, cloud, or digital solutions tailored to your sector."
+    buttonLabel="Talk to Our Team"
+    href="/contact"
+  />
+</MainLayout>

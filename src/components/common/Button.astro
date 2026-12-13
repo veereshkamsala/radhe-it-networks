@@ -1,0 +1,51 @@
+---
+interface Props {
+  href?: string;
+  variant?: 'primary' | 'secondary' | 'outline';
+  size?: 'sm' | 'md' | 'lg';
+  class?: string;
+  target?: string;
+  rel?: string;
+}
+
+const {
+  href,
+  variant = 'primary',
+  size = 'md',
+  class: className = '',
+  target,
+  rel,
+} = Astro.props;
+
+const baseStyles =
+  'inline-flex items-center justify-center gap-2 font-semibold tracking-wide rounded-lg transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#21C8E8] cursor-pointer';
+
+const variantStyles = {
+  primary:
+    'bg-[#1457C5] hover:bg-[#1A67E0] text-white shadow-[0_8px_24px_-6px_rgba(20,87,197,0.65)] hover:shadow-[0_12px_28px_-6px_rgba(33,200,232,0.4)] border border-[#21C8E8]/25',
+  secondary:
+    'bg-[#10243C] hover:bg-[#173252] text-white border border-[#B7C8DC]/25 hover:border-[#21C8E8]/50',
+  outline:
+    'bg-transparent hover:bg-[#10243C]/80 text-[#21C8E8] border border-[#21C8E8]/45 hover:border-[#21C8E8]',
+};
+
+const sizeStyles = {
+  sm: 'text-xs px-4 py-2.5',
+  md: 'text-sm px-5 py-3',
+  lg: 'text-sm sm:text-base px-6 py-3.5',
+};
+
+const classes = `${baseStyles} ${variantStyles[variant]} ${sizeStyles[size]} ${className}`;
+---
+
+{
+  href ? (
+    <a href={href} class={classes} target={target} rel={rel}>
+      <slot />
+    </a>
+  ) : (
+    <button type="button" class={classes}>
+      <slot />
+    </button>
+  )
+}

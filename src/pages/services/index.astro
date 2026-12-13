@@ -1,0 +1,84 @@
+---
+import MainLayout from '@/layouts/MainLayout.astro';
+import PageHero from '@/components/common/PageHero.astro';
+import SectionHeading from '@/components/common/SectionHeading.astro';
+import ServiceCard from '@/components/services/ServiceCard.astro';
+import Button from '@/components/common/Button.astro';
+import ContactCtaSection from '@/components/common/ContactCtaSection.astro';
+import { INFRASTRUCTURE_SERVICES, INTELLIGENCE_AND_DIGITAL_SERVICES } from '@/config/services';
+import { SITE_CONFIG } from '@/config/site';
+import heroBg from '@/assets/images/hero-infrastructure.jpg';
+---
+
+<MainLayout
+  title={`Services | ${SITE_CONFIG.brandName}`}
+  description="Explore RADHE IT NETWORKS services: Enterprise Networking, Industrial IoT, Network Security, Cloud Services, AI Solutions & Intelligent Automation, Web Development, Mobile App Development, and Digital Marketing."
+  canonicalPath="/services"
+  ogImage="/images/radhe-it-networks-logo.png"
+>
+  <PageHero
+    eyebrow="OUR SOLUTIONS"
+    title="Enterprise Technology, Cloud, AI & Digital Services."
+    description="Eight integrated service practices spanning core enterprise networks, Industrial IoT, cybersecurity, cloud infrastructure, AI automation, web applications, mobile apps, and digital marketing."
+    breadcrumbs={[
+      { label: 'Home', href: '/' },
+      { label: 'Services' },
+    ]}
+    image={heroBg}
+    imageAlt="Enterprise network infrastructure and cloud architecture"
+  >
+    <div class="flex flex-wrap gap-4">
+      <Button href="#infrastructure-cloud" variant="primary" size="md">
+        <span>Infrastructure & Cloud</span>
+      </Button>
+      <Button href="#ai-digital" variant="secondary" size="md">
+        <span>AI & Digital Solutions</span>
+      </Button>
+    </div>
+  </PageHero>
+
+  <!-- Infrastructure, Security & Cloud Services -->
+  <section id="infrastructure-cloud" class="py-16 sm:py-20 bg-[#0B1F3A] scroll-mt-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <SectionHeading
+        eyebrow="INFRASTRUCTURE, SECURITY & CLOUD"
+        title="Enterprise Networking, Industrial IoT, Network Security & Cloud Services"
+        description="Reliable connectivity, operational telemetry, layered security, and scalable cloud environments engineered for sustained business uptime."
+      />
+
+      <div class="mt-12 grid grid-cols-1 md:grid-cols-2 gap-7">
+        {
+          INFRASTRUCTURE_SERVICES.map((service) => (
+            <ServiceCard service={service} maxCapabilities={4} />
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- AI Solutions & Digital Services -->
+  <section id="ai-digital" class="py-16 sm:py-20 bg-[#071426] border-t border-[#B7C8DC]/12 scroll-mt-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <SectionHeading
+        eyebrow="INTELLIGENCE & DIGITAL INNOVATION"
+        title="AI Solutions, Web Development, Mobile Apps & Digital Marketing"
+        description="Intelligent automation, custom software platforms, mobile experiences, and strategic online visibility built for measurable business impact."
+      />
+
+      <div class="mt-12 grid grid-cols-1 md:grid-cols-2 gap-7">
+        {
+          INTELLIGENCE_AND_DIGITAL_SERVICES.map((service) => (
+            <ServiceCard service={service} showNumber={true} maxCapabilities={4} />
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <ContactCtaSection
+    heading="Not Sure Which Solution Architecture Fits Best?"
+    description="Share your operational requirements or business goals and our team will recommend a practical, scalable path forward."
+    buttonLabel="Talk to Our Team"
+    href="/contact"
+  />
+</MainLayout>

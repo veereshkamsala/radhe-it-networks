@@ -1,0 +1,40 @@
+---
+interface Props {
+  eyebrow?: string;
+  title: string;
+  description?: string;
+  align?: 'left' | 'center';
+  class?: string;
+}
+
+const {
+  eyebrow,
+  title,
+  description,
+  align = 'left',
+  class: className = '',
+} = Astro.props;
+
+const alignClasses = align === 'center' ? 'text-center mx-auto max-w-3xl' : 'max-w-3xl';
+---
+
+<div class={`${alignClasses} ${className}`}>
+  {
+    eyebrow && (
+      <div class={`inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#21C8E8] mb-3 ${align === 'center' ? 'justify-center' : ''}`}>
+        <span class="w-5 h-[2px] bg-[#21C8E8]" aria-hidden="true"></span>
+        <span>{eyebrow}</span>
+      </div>
+    )
+  }
+  <h2 class="text-3xl sm:text-4xl font-bold text-white leading-[1.16] tracking-tight">
+    {title}
+  </h2>
+  {
+    description && (
+      <p class="mt-4 text-base sm:text-lg text-[#B7C8DC] leading-relaxed">
+        {description}
+      </p>
+    )
+  }
+</div>

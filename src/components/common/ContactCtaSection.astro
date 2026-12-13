@@ -1,0 +1,64 @@
+---
+import Button from './Button.astro';
+
+interface Props {
+  heading?: string;
+  description?: string;
+  buttonLabel?: string;
+  href?: string;
+  secondaryHref?: string;
+  secondaryLabel?: string;
+}
+
+const {
+  heading = "Let's Build What Your Business Needs Next.",
+  description = "Tell us about your infrastructure, technology requirements or digital project. Let's explore the right solution for your business.",
+  buttonLabel = 'START A CONVERSATION',
+  href = '/contact',
+  secondaryHref,
+  secondaryLabel,
+} = Astro.props;
+---
+
+<section class="relative py-20 sm:py-24 bg-[#071426] border-t border-[#B7C8DC]/12 overflow-hidden">
+  <div class="absolute inset-0 network-grid-bg opacity-50 pointer-events-none" aria-hidden="true"></div>
+  <div
+    class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#21C8E8]/40 to-transparent"
+    aria-hidden="true"
+  ></div>
+
+  <div class="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="enterprise-glass rounded-3xl p-8 sm:p-12 lg:p-14 text-center shadow-[0_24px_64px_-16px_rgba(2,8,20,0.9)] reveal-on-scroll">
+      <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#21C8E8] mb-4">
+        <span class="w-5 h-[2px] bg-[#21C8E8]" aria-hidden="true"></span>
+        <span>READY TO CONNECT</span>
+        <span class="w-5 h-[2px] bg-[#21C8E8]" aria-hidden="true"></span>
+      </div>
+
+      <h2 class="text-3xl sm:text-4xl lg:text-[2.65rem] font-bold text-white leading-tight">
+        {heading}
+      </h2>
+      <p class="mt-4 text-base sm:text-lg text-[#B7C8DC] max-w-2xl mx-auto leading-relaxed">
+        {description}
+      </p>
+
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
+        <Button href={href} variant="primary" size="lg">
+          <span>{buttonLabel}</span>
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path d="M5 12h14" />
+            <path d="m12 5 7 7-7 7" />
+          </svg>
+        </Button>
+
+        {
+          secondaryHref && secondaryLabel && (
+            <Button href={secondaryHref} variant="secondary" size="lg">
+              <span>{secondaryLabel}</span>
+            </Button>
+          )
+        }
+      </div>
+    </div>
+  </div>
+</section>
